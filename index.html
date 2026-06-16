@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="format-detection" content="telephone=no,email=no,address=no">
+  <title>600821 收盘监控</title>
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div class="identity">
+        <div class="code">821</div>
+        <div>
+          <h1 id="stockTitle">600821 监控</h1>
+          <div id="stockMeta" class="subline">等待行情数据</div>
+        </div>
+      </div>
+      <div class="actions">
+        <div id="status" class="status">正在连接本地监控服务</div>
+        <button id="refreshBtn" class="button" type="button">刷新</button>
+      </div>
+    </header>
+
+    <section class="execution-strip" aria-label="今日T成交摘要">
+      <div class="execution-item">
+        <div class="label">卖出股数</div>
+        <div id="summarySellTrades" class="value">--</div>
+        <div id="summarySellDetail" class="execution-detail">--</div>
+      </div>
+      <div class="execution-item">
+        <div class="label">买入股数</div>
+        <div id="summaryBuyTrades" class="value">--</div>
+        <div id="summaryBuyDetail" class="execution-detail">--</div>
+      </div>
+      <div class="execution-item">
+        <div class="label">T仓股数</div>
+        <div id="summaryTShares" class="value">--</div>
+        <div id="summaryCash" class="execution-detail">--</div>
+      </div>
+      <div class="execution-item">
+        <div class="label">做T收益</div>
+        <div id="summaryTProfit" class="value flat">--</div>
+        <div id="summaryTProfitDetail" class="execution-detail">--</div>
+      </div>
+      <div class="execution-item">
+        <div class="label">单股涨跌</div>
+        <div id="summaryStockChange" class="value flat">--</div>
+        <div id="summaryStockChangeDetail" class="execution-detail">--</div>
+      </div>
+      <div class="execution-item">
+        <div class="label">当日盈亏</div>
+        <div id="summaryPositionChange" class="value flat">--</div>
+        <div id="summaryPositionDetail" class="execution-detail">--</div>
+      </div>
+    </section>
+
+    <section class="hero">
+      <div class="quote-panel">
+        <div class="price-row">
+          <div id="price" class="price flat">--</div>
+          <div id="change" class="change flat">--</div>
+        </div>
+        <div class="metrics">
+          <div class="metric">
+            <div class="label">今开</div>
+            <div id="openPrice" class="value">--</div>
+          </div>
+          <div class="metric">
+            <div class="label">最高</div>
+            <div id="highPrice" class="value">--</div>
+          </div>
+          <div class="metric">
+            <div class="label">最低</div>
+            <div id="lowPrice" class="value">--</div>
+          </div>
+          <div class="metric">
+            <div class="label">昨收</div>
+            <div id="prevClose" class="value">--</div>
+          </div>
+          <div class="metric">
+            <div class="label">换手率</div>
+            <div id="turnover" class="value">--</div>
+          </div>
+          <div class="metric">
+            <div class="label">成交量</div>
+            <div id="volume" class="value">--</div>
+          </div>
+          <div class="metric">
+            <div class="label">量比</div>
+            <div id="volumeRatio" class="value">--</div>
+          </div>
+          <div class="metric">
+            <div class="label">数据源</div>
+            <div id="source" class="value">--</div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="decision-panel">
+        <div class="tag-row">
+          <span id="phaseTag" class="tag">--</span>
+          <span id="postureTag" class="tag">--</span>
+        </div>
+        <h2 id="decisionTitle" class="decision-title">等待分析</h2>
+        <p id="decisionText" class="decision-text">行情返回后生成承接位、压力位和条件化卖出提示。</p>
+        <div class="key-lines">
+          <div class="key-line">
+            <div class="label">防守线</div>
+            <div id="defenseLine" class="value">--</div>
+          </div>
+          <div class="key-line">
+            <div class="label">第一压力</div>
+            <div id="takeProfitLine" class="value">--</div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="section chart-section">
+      <div class="chart-head">
+        <h2>策略图表</h2>
+        <div class="chart-controls">
+          <div class="chart-view-toggle" role="group" aria-label="图表视图">
+            <button class="chart-view-option is-active" type="button" data-chart-view="intraday" aria-pressed="true">分时</button>
+            <button class="chart-view-option" type="button" data-chart-view="daily" aria-pressed="false">日线</button>
+          </div>
+          <select id="tradeDaySelect" class="select" aria-label="选择分时日期"></select>
+          <div id="chartLegend" class="chart-legend">等待分时数据</div>
+        </div>
+      </div>
+
+      <div class="strategy-workbench">
+        <div class="chart-column">
+          <div class="chart-wrap">
+            <canvas id="intradayChart" aria-label="600821 分时 B/S 图"></canvas>
+          </div>
+          <div id="chartHint" class="notice"></div>
+        </div>
+
+        <aside class="manual-trade-panel">
+          <div class="manual-trade-head">
+            <h2>实际仓位</h2>
+            <div id="manualTradeStatus" class="subline">选择日期后录入实际买卖</div>
+          </div>
+          <form id="manualTradeForm" class="manual-trade-form">
+            <div class="side-toggle" role="group" aria-label="买卖方向">
+              <button class="side-option is-active" type="button" data-manual-side="buy" aria-pressed="true">买入</button>
+              <button class="side-option" type="button" data-manual-side="sell" aria-pressed="false">卖出</button>
+            </div>
+            <input id="manualSide" type="hidden" value="buy">
+            <input id="manualTime" type="hidden">
+            <input id="manualPrice" class="input" type="number" min="0" step="0.01" placeholder="价格" aria-label="成交价格" required>
+            <input id="manualShares" class="input" type="number" min="100" step="100" placeholder="股数" aria-label="成交股数" required>
+            <input id="manualNote" type="hidden" value="">
+            <button class="small-button" type="submit">添加</button>
+          </form>
+          <div id="manualSummaryGrid" class="position-grid"></div>
+          <div id="manualTradeList" class="manual-trade-list"></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="trade-section">
+      <div class="planning-grid">
+        <div class="position-column">
+          <section class="section position-section">
+            <h2>基础持仓</h2>
+            <div id="positionGrid" class="position-grid"></div>
+          </section>
+          <section class="section">
+            <h2>承接位</h2>
+            <div id="supportList" class="level-list"></div>
+          </section>
+          <section class="section">
+            <h2>压力位</h2>
+            <div id="resistanceList" class="level-list"></div>
+          </section>
+          <section class="section">
+            <h2>均线与量能</h2>
+            <div id="maGrid" class="ma-grid"></div>
+          </section>
+          <section class="section">
+            <h2>风险与强度</h2>
+            <div id="flagList" class="flag-list"></div>
+          </section>
+        </div>
+        <section class="section plan-section">
+          <h2>今日反T与次日计划</h2>
+          <div id="tPlanGrid" class="plan-grid"></div>
+        </section>
+      </div>
+    </section>
+
+    <div id="errorBox" class="error" hidden></div>
+    <div id="notice" class="notice">规则化监控不会读取证券账户，也不会自动交易；页面结论不构成投资建议。</div>
+  </main>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

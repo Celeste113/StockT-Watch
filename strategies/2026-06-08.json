@@ -1,0 +1,4110 @@
+{
+  "generated_at": "2026-06-11T02:11:09",
+  "symbol": "sh600821",
+  "name": "金开新能",
+  "quote": {
+    "symbol": "sh600821",
+    "name": "金开新能",
+    "price": "7.33",
+    "previous_close": "8.05",
+    "open_price": "7.70",
+    "high": "7.98",
+    "low": "7.32",
+    "volume": 1494343,
+    "amount": null,
+    "change": "-0.72",
+    "change_percent": "-8.94",
+    "turnover_rate": null,
+    "quote_time": "2026-06-08 15:00:00",
+    "source": "tencent_daily"
+  },
+  "today_strategy": {
+    "strategy_scope": "today_intraday",
+    "strategy_date": "2026-06-08",
+    "title": "分时正反T策略",
+    "source": "intraday_replay",
+    "mode": "hybrid",
+    "primary_action": "保留底仓，先涨反T、先跌观察",
+    "style": "单边下跌防守：所选日期未触达理想先卖区",
+    "completion": "not_triggered",
+    "daily_bias": "分时高 7.98，低 7.32，均价 7.68；B/S价位已锁定，不随实时分时高低点移动；日线单边下跌防守；按13000股底仓不动、11100股T仓回放",
+    "available_cash": "7000.00",
+    "zones_locked": true,
+    "locked_zone_source": "2026-06-08.json:2026-06-09T14:58:05",
+    "cash_target": "0.00",
+    "cash_excess": "7000.00",
+    "core_shares": 13000,
+    "tradeable_shares": 11100,
+    "no_net_add": true,
+    "downtrend_defense": true,
+    "downtrend_buyback_ratio_percent": "50",
+    "cash_buy_shares": 0,
+    "base_t_shares": 11100,
+    "reverse_t_shares": 11100,
+    "reverse_buyback_shares": 5500,
+    "max_t_shares": 11100,
+    "trade_sequence": "sell_first",
+    "t_shares": 11100,
+    "t_ratio_percent": "46.06",
+    "cash_needed": "0.00",
+    "cash_released": "0.00",
+    "funding_label": "净现金流",
+    "funding_value": "0.00",
+    "projected_closing_cash": "7000.00",
+    "cash_target_gap": "7000.00",
+    "buy_zone": {
+      "low": "7.62",
+      "high": "7.68"
+    },
+    "buy_trigger": "日线单边下跌防守：先触达 B 区不做现金正T；只有先卖后才按防守比例买回，最多 5500 股。",
+    "second_buy_zone": {
+      "low": "7.29",
+      "high": "7.41"
+    },
+    "second_buy_trigger": "B2 只作为先卖后的第二批买回观察；放量下破时保留现金，不补第二笔。",
+    "sell_zone": {
+      "low": "8.01",
+      "high": "8.03"
+    },
+    "sell_trigger": "若先触达 S 区，按推荐仓位先卖 11100 股；回落后最多买回 5500 股，剩余等趋势修复。",
+    "strong_sell_zone": {
+      "low": "8.03",
+      "high": "8.12"
+    },
+    "strong_sell_trigger": "卖出后若放量站稳 S 区上沿，不追高买回，等待下一次回落。",
+    "stop_line": "7.23",
+    "failure_rule": "日线单边下跌防守；先跌不新增仓位，卖后买回必须缩量止跌，放量跌破 B/B2 时保留现金。",
+    "spread_percent": "4.84",
+    "estimated_after_t": {
+      "gross_profit": "2035.00",
+      "cost_reduction_per_share": "0.084",
+      "estimated_cost_price": "8.311",
+      "assumption": "未扣交易费用和滑点"
+    },
+    "execution_summary": {
+      "sell_trades": 0,
+      "buy_trades": 0,
+      "sell_shares": 0,
+      "buy_shares": 0,
+      "sell_price": null,
+      "buy_price": null,
+      "sell_time": null,
+      "buy_time": null,
+      "t_shares": 11100,
+      "base_t_shares": 11100,
+      "cash_buy_shares": 0,
+      "max_t_shares": 11100,
+      "trade_sequence": "sell_first",
+      "core_shares": 13000,
+      "tradeable_shares": 11100,
+      "no_net_add": true,
+      "downtrend_defense": true,
+      "cash_target": "0.00",
+      "projected_closing_cash": "7000.00",
+      "cash_target_gap": "7000.00",
+      "cash_released": null,
+      "cash_used": null,
+      "today_sell_cash": "0.00",
+      "today_buy_cash": "0.00",
+      "net_cash_flow": "0.00",
+      "net_share_change": 0,
+      "ending_shares": 24100,
+      "t_profit": "0.00",
+      "t_profit_status": "未形成完整T收益",
+      "realized_t_profit": "0.00",
+      "floating_t_profit": "0.00",
+      "floating_t_profit_basis": "",
+      "floating_reference_price": "7.33",
+      "stock_change": "-0.72",
+      "stock_change_percent": "-8.94",
+      "position_today_change": "-17352.00",
+      "current_position_value": "176653.00",
+      "previous_close_position_value": "194005.00",
+      "gross_t_profit": "0.00",
+      "t_fees": "0.00",
+      "t_commission": "0.00",
+      "t_stamp_tax": "0.00",
+      "t_transfer_fee": "0.00",
+      "matched_t_shares": 0,
+      "stock_position_today_change": "-17352.00",
+      "holding_shares": 24100,
+      "trades": []
+    },
+    "signals": [],
+    "volume_rules": [
+      "S 先卖优先选择价格触达卖区且分钟量能 >= 近20分钟均量 1.2 倍的冲高点。",
+      "B/B2 买回优先选择价格触达买区且分钟量能 <= 近20分钟均量 1.5 倍的回落点。",
+      "日线单边下跌时，B 区只作为卖后买回观察，不作为现金先买信号。",
+      "开盘早段量能基准不足时不直接否决信号，但会在图上标注量能状态。"
+    ],
+    "rules": [
+      "日线单边下跌防守：核心底仓 13000 股不动，最多动用 11100 股只等反抽做倒T；先跌不现金买。",
+      "先触达 S 区：按可T仓先卖，后续触达 B/B2 最多买回 5500 股；未缩量止跌不买回。",
+      "防守模式下不做现金正T；卖出资金不一次性打满买回，等待 MA5/MA10 修复。",
+      "B/S 是规则化区间和触达记录，不代表自动交易或投资建议。"
+    ]
+  },
+  "execution_summary": {
+    "sell_trades": 0,
+    "buy_trades": 0,
+    "sell_shares": 0,
+    "buy_shares": 0,
+    "sell_price": null,
+    "buy_price": null,
+    "sell_time": null,
+    "buy_time": null,
+    "t_shares": 11100,
+    "base_t_shares": 11100,
+    "cash_buy_shares": 0,
+    "max_t_shares": 11100,
+    "trade_sequence": "sell_first",
+    "core_shares": 13000,
+    "tradeable_shares": 11100,
+    "no_net_add": true,
+    "downtrend_defense": true,
+    "cash_target": "0.00",
+    "projected_closing_cash": "7000.00",
+    "cash_target_gap": "7000.00",
+    "cash_released": null,
+    "cash_used": null,
+    "today_sell_cash": "0.00",
+    "today_buy_cash": "0.00",
+    "net_cash_flow": "0.00",
+    "net_share_change": 0,
+    "ending_shares": 24100,
+    "t_profit": "0.00",
+    "t_profit_status": "未形成完整T收益",
+    "realized_t_profit": "0.00",
+    "floating_t_profit": "0.00",
+    "floating_t_profit_basis": "",
+    "floating_reference_price": "7.33",
+    "stock_change": "-0.72",
+    "stock_change_percent": "-8.94",
+    "position_today_change": "-17352.00",
+    "current_position_value": "176653.00",
+    "previous_close_position_value": "194005.00",
+    "gross_t_profit": "0.00",
+    "t_fees": "0.00",
+    "t_commission": "0.00",
+    "t_stamp_tax": "0.00",
+    "t_transfer_fee": "0.00",
+    "matched_t_shares": 0,
+    "stock_position_today_change": "-17352.00",
+    "holding_shares": 24100,
+    "trades": []
+  },
+  "manual_trades": [],
+  "manual_trade_summary": {
+    "sell_shares": 0,
+    "buy_shares": 0,
+    "sell_cash": "0.00",
+    "buy_cash": "0.00",
+    "average_sell_price": null,
+    "average_buy_price": null,
+    "net_share_change": 0,
+    "actual_holding_shares": 24100,
+    "actual_market_value": "176653.00",
+    "actual_cost_value": "202319.50",
+    "actual_cost_price": "8.395",
+    "actual_pnl": "-25666.50",
+    "actual_pnl_percent": "-12.69",
+    "net_cash_flow": "0.00",
+    "realized_t_profit": "0.00",
+    "gross_t_profit": "0.00",
+    "t_fees": "0.00",
+    "t_commission": "0.00",
+    "t_stamp_tax": "0.00",
+    "t_transfer_fee": "0.00",
+    "matched_t_shares": 0,
+    "matched_trades": [],
+    "unmatched_sell_shares": 0,
+    "unmatched_buy_shares": 0,
+    "position_day_change": "-17352.00",
+    "day_actual_profit": "-17352.00",
+    "previous_close_position_value": "194005.00",
+    "holding_shares": 24100,
+    "assumption": "当天实际盈亏=(当前价格*当前数量)-(昨日收盘价*昨日收盘数量)+当日卖出成交额-当日买入成交额，未扣滑点"
+  },
+  "next_day_plan": {
+    "strategy_scope": "next_session",
+    "strategy_date": "2026-06-09",
+    "title": "次日做 T 计划",
+    "mode": "hybrid",
+    "primary_action": "先涨反T，先跌只观察",
+    "style": "单边下跌防守T，保留13000股底仓不动，11100股只等反抽做倒T",
+    "daily_bias": "现价低于 MA5，现价低于 MA10，短中均线同步下行，日线单边下跌防守",
+    "available_cash": "7000.00",
+    "cash_target": "0.00",
+    "cash_excess": "7000.00",
+    "core_shares": 13000,
+    "tradeable_shares": 11100,
+    "no_net_add": true,
+    "downtrend_defense": true,
+    "downtrend_buyback_ratio_percent": "50",
+    "cash_usage_ratio_percent": "98.00",
+    "base_t_shares": 11100,
+    "cash_buy_shares": 0,
+    "cash_buy_cost": "0.00",
+    "cash_sell_value": "0.00",
+    "cash_t_profit": "0.00",
+    "reverse_t_shares": 11100,
+    "reverse_buyback_shares": 5500,
+    "aggressive_t_shares": 11100,
+    "aggressive_buyback_shares": 5500,
+    "reverse_t_profit": "3347.52",
+    "aggressive_t_profit": "3347.52",
+    "max_t_shares": 11100,
+    "max_position_ratio_percent": "46.06",
+    "t_shares": 11100,
+    "t_ratio_percent": "46.06",
+    "cash_needed": "39992.48",
+    "cash_released": "87468.00",
+    "funding_label": "可用现金",
+    "funding_value": "7000.00",
+    "projected_cash_after_cash_t": "7000.00",
+    "projected_cash_after_reverse_t": "54475.52",
+    "cash_target_gap_after_cash_t": "7000.00",
+    "cash_target_gap_after_reverse_t": "54475.52",
+    "buy_zone": {
+      "low": "7.24",
+      "high": "7.36"
+    },
+    "buy_trigger": "若先回落到 7.32 附近，单边下跌防守不做现金正T、不新增仓位；只有先卖出后，才按卖出资金和防守比例分批买回",
+    "second_buy_zone": {
+      "low": "7.04",
+      "high": "7.15"
+    },
+    "second_buy_trigger": "B2 只作为先卖后的第二批买回观察；放量下破时保留现金，不补第二笔",
+    "sell_zone": {
+      "low": "7.85",
+      "high": "7.94"
+    },
+    "sell_trigger": "若先反抽到 7.88 附近但量能跟不上，先卖出约 11100 股；回落后最多先买回 5500 股（防守比例 50%），剩余等收回 MA5/MA10 再评估",
+    "strong_sell_zone": {
+      "low": "7.96",
+      "high": "8.04"
+    },
+    "strong_sell_trigger": "若放量收回第一压力，再看第二压力或 MA5，不能追高加仓",
+    "stop_line": "7.21",
+    "failure_rule": "跌破 7.21 且放量时停止现金买入和买回；卖出后若放量站稳 7.98 上方，不追高买回",
+    "spread_percent": "8.37",
+    "estimated_after_t": {
+      "gross_profit": "3347.52",
+      "cost_reduction_per_share": "0.139",
+      "estimated_cost_price": "8.256",
+      "assumption": "未扣交易费用和滑点"
+    },
+    "rules": [
+      "核心底仓 13000 股不动，最多动用 11100 股做T。",
+      "日线单边下跌时，先跌只观察，不用现金做正T。",
+      "只有先反抽到压力区卖出后，回落才最多买回 5500 股。",
+      "B/B2 买回必须缩量止跌；放量下破承接区时保留现金。",
+      "未重新收回 MA5/MA10 前，不把卖出资金一次性打满买回。"
+    ]
+  },
+  "daily_chart": {
+    "points": [
+      {
+        "day": "2026-01-22",
+        "open": "5.47",
+        "close": "5.45",
+        "high": "5.50",
+        "low": "5.43",
+        "volume": 258314,
+        "change": "0.00",
+        "change_percent": "0.00",
+        "ma": {}
+      },
+      {
+        "day": "2026-01-23",
+        "open": "5.45",
+        "close": "5.56",
+        "high": "5.75",
+        "low": "5.44",
+        "volume": 668958,
+        "change": "0.11",
+        "change_percent": "2.02",
+        "ma": {}
+      },
+      {
+        "day": "2026-01-26",
+        "open": "5.65",
+        "close": "5.76",
+        "high": "5.92",
+        "low": "5.65",
+        "volume": 1254983,
+        "change": "0.20",
+        "change_percent": "3.60",
+        "ma": {}
+      },
+      {
+        "day": "2026-01-27",
+        "open": "5.72",
+        "close": "5.78",
+        "high": "5.89",
+        "low": "5.66",
+        "volume": 786568,
+        "change": "0.02",
+        "change_percent": "0.35",
+        "ma": {}
+      },
+      {
+        "day": "2026-01-28",
+        "open": "5.86",
+        "close": "5.72",
+        "high": "5.89",
+        "low": "5.71",
+        "volume": 677968,
+        "change": "-0.06",
+        "change_percent": "-1.04",
+        "ma": {
+          "5": "5.65"
+        }
+      },
+      {
+        "day": "2026-01-29",
+        "open": "5.72",
+        "close": "5.99",
+        "high": "6.20",
+        "low": "5.69",
+        "volume": 1727202,
+        "change": "0.27",
+        "change_percent": "4.72",
+        "ma": {
+          "5": "5.76"
+        }
+      },
+      {
+        "day": "2026-01-30",
+        "open": "5.92",
+        "close": "5.97",
+        "high": "6.00",
+        "low": "5.70",
+        "volume": 837552,
+        "change": "-0.02",
+        "change_percent": "-0.33",
+        "ma": {
+          "5": "5.84"
+        }
+      },
+      {
+        "day": "2026-02-02",
+        "open": "5.91",
+        "close": "5.73",
+        "high": "5.97",
+        "low": "5.71",
+        "volume": 565364,
+        "change": "-0.24",
+        "change_percent": "-4.02",
+        "ma": {
+          "5": "5.84"
+        }
+      },
+      {
+        "day": "2026-02-03",
+        "open": "5.81",
+        "close": "5.83",
+        "high": "5.88",
+        "low": "5.73",
+        "volume": 421373,
+        "change": "0.10",
+        "change_percent": "1.75",
+        "ma": {
+          "5": "5.85"
+        }
+      },
+      {
+        "day": "2026-02-04",
+        "open": "5.80",
+        "close": "5.87",
+        "high": "5.89",
+        "low": "5.77",
+        "volume": 386845,
+        "change": "0.04",
+        "change_percent": "0.69",
+        "ma": {
+          "5": "5.88",
+          "10": "5.77"
+        }
+      },
+      {
+        "day": "2026-02-05",
+        "open": "5.87",
+        "close": "5.58",
+        "high": "5.88",
+        "low": "5.56",
+        "volume": 709032,
+        "change": "-0.29",
+        "change_percent": "-4.94",
+        "ma": {
+          "5": "5.80",
+          "10": "5.78"
+        }
+      },
+      {
+        "day": "2026-02-06",
+        "open": "5.52",
+        "close": "5.68",
+        "high": "5.77",
+        "low": "5.50",
+        "volume": 611435,
+        "change": "0.10",
+        "change_percent": "1.79",
+        "ma": {
+          "5": "5.74",
+          "10": "5.79"
+        }
+      },
+      {
+        "day": "2026-02-09",
+        "open": "5.69",
+        "close": "5.71",
+        "high": "5.79",
+        "low": "5.68",
+        "volume": 430319,
+        "change": "0.03",
+        "change_percent": "0.53",
+        "ma": {
+          "5": "5.73",
+          "10": "5.79"
+        }
+      },
+      {
+        "day": "2026-02-10",
+        "open": "5.70",
+        "close": "5.79",
+        "high": "5.86",
+        "low": "5.62",
+        "volume": 605358,
+        "change": "0.08",
+        "change_percent": "1.40",
+        "ma": {
+          "5": "5.73",
+          "10": "5.79"
+        }
+      },
+      {
+        "day": "2026-02-11",
+        "open": "6.00",
+        "close": "5.92",
+        "high": "6.19",
+        "low": "5.85",
+        "volume": 937253,
+        "change": "0.13",
+        "change_percent": "2.25",
+        "ma": {
+          "5": "5.74",
+          "10": "5.81"
+        }
+      },
+      {
+        "day": "2026-02-12",
+        "open": "6.44",
+        "close": "6.51",
+        "high": "6.51",
+        "low": "6.44",
+        "volume": 747113,
+        "change": "0.59",
+        "change_percent": "9.97",
+        "ma": {
+          "5": "5.92",
+          "10": "5.86"
+        }
+      },
+      {
+        "day": "2026-02-13",
+        "open": "6.52",
+        "close": "6.20",
+        "high": "6.59",
+        "low": "6.13",
+        "volume": 2614872,
+        "change": "-0.31",
+        "change_percent": "-4.76",
+        "ma": {
+          "5": "6.03",
+          "10": "5.88"
+        }
+      },
+      {
+        "day": "2026-02-24",
+        "open": "6.46",
+        "close": "6.72",
+        "high": "6.82",
+        "low": "6.38",
+        "volume": 2533081,
+        "change": "0.52",
+        "change_percent": "8.39",
+        "ma": {
+          "5": "6.23",
+          "10": "5.98"
+        }
+      },
+      {
+        "day": "2026-02-25",
+        "open": "6.53",
+        "close": "6.54",
+        "high": "6.65",
+        "low": "6.45",
+        "volume": 1579878,
+        "change": "-0.18",
+        "change_percent": "-2.68",
+        "ma": {
+          "5": "6.38",
+          "10": "6.05"
+        }
+      },
+      {
+        "day": "2026-02-26",
+        "open": "6.55",
+        "close": "6.72",
+        "high": "6.98",
+        "low": "6.54",
+        "volume": 1951112,
+        "change": "0.18",
+        "change_percent": "2.75",
+        "ma": {
+          "5": "6.54",
+          "10": "6.14",
+          "20": "5.95"
+        }
+      },
+      {
+        "day": "2026-02-27",
+        "open": "6.60",
+        "close": "7.39",
+        "high": "7.39",
+        "low": "6.60",
+        "volume": 3368734,
+        "change": "0.67",
+        "change_percent": "9.97",
+        "ma": {
+          "5": "6.71",
+          "10": "6.32",
+          "20": "6.05"
+        }
+      },
+      {
+        "day": "2026-03-02",
+        "open": "7.39",
+        "close": "7.40",
+        "high": "7.88",
+        "low": "7.29",
+        "volume": 4112983,
+        "change": "0.01",
+        "change_percent": "0.14",
+        "ma": {
+          "5": "6.95",
+          "10": "6.49",
+          "20": "6.14"
+        }
+      },
+      {
+        "day": "2026-03-03",
+        "open": "7.22",
+        "close": "7.15",
+        "high": "7.61",
+        "low": "7.08",
+        "volume": 2776189,
+        "change": "-0.25",
+        "change_percent": "-3.38",
+        "ma": {
+          "5": "7.04",
+          "10": "6.63",
+          "20": "6.21"
+        }
+      },
+      {
+        "day": "2026-03-04",
+        "open": "7.10",
+        "close": "7.87",
+        "high": "7.87",
+        "low": "7.10",
+        "volume": 2901182,
+        "change": "0.72",
+        "change_percent": "10.07",
+        "ma": {
+          "5": "7.31",
+          "10": "6.84",
+          "20": "6.31"
+        }
+      },
+      {
+        "day": "2026-03-05",
+        "open": "7.88",
+        "close": "7.82",
+        "high": "8.28",
+        "low": "7.60",
+        "volume": 3798127,
+        "change": "-0.05",
+        "change_percent": "-0.64",
+        "ma": {
+          "5": "7.53",
+          "10": "7.03",
+          "20": "6.42"
+        }
+      },
+      {
+        "day": "2026-03-06",
+        "open": "8.07",
+        "close": "8.60",
+        "high": "8.60",
+        "low": "8.07",
+        "volume": 1293714,
+        "change": "0.78",
+        "change_percent": "9.97",
+        "ma": {
+          "5": "7.77",
+          "10": "7.24",
+          "20": "6.55"
+        }
+      },
+      {
+        "day": "2026-03-09",
+        "open": "9.46",
+        "close": "9.46",
+        "high": "9.46",
+        "low": "9.46",
+        "volume": 803711,
+        "change": "0.86",
+        "change_percent": "10.00",
+        "ma": {
+          "5": "8.18",
+          "10": "7.57",
+          "20": "6.72"
+        }
+      },
+      {
+        "day": "2026-03-10",
+        "open": "10.41",
+        "close": "9.66",
+        "high": "10.41",
+        "low": "9.39",
+        "volume": 6754614,
+        "change": "0.20",
+        "change_percent": "2.11",
+        "ma": {
+          "5": "8.68",
+          "10": "7.86",
+          "20": "6.92"
+        }
+      },
+      {
+        "day": "2026-03-11",
+        "open": "9.66",
+        "close": "9.88",
+        "high": "10.22",
+        "low": "9.05",
+        "volume": 5407428,
+        "change": "0.22",
+        "change_percent": "2.28",
+        "ma": {
+          "5": "9.08",
+          "10": "8.20",
+          "20": "7.12"
+        }
+      },
+      {
+        "day": "2026-03-12",
+        "open": "9.81",
+        "close": "10.87",
+        "high": "10.87",
+        "low": "9.81",
+        "volume": 4690316,
+        "change": "0.99",
+        "change_percent": "10.02",
+        "ma": {
+          "5": "9.69",
+          "10": "8.61",
+          "20": "7.37"
+        }
+      },
+      {
+        "day": "2026-03-13",
+        "open": "10.90",
+        "close": "10.15",
+        "high": "11.18",
+        "low": "10.02",
+        "volume": 5001465,
+        "change": "-0.72",
+        "change_percent": "-6.62",
+        "ma": {
+          "5": "10.00",
+          "10": "8.89",
+          "20": "7.60"
+        }
+      },
+      {
+        "day": "2026-03-16",
+        "open": "10.00",
+        "close": "10.65",
+        "high": "10.77",
+        "low": "9.15",
+        "volume": 4723891,
+        "change": "0.50",
+        "change_percent": "4.93",
+        "ma": {
+          "5": "10.24",
+          "10": "9.21",
+          "20": "7.85"
+        }
+      },
+      {
+        "day": "2026-03-17",
+        "open": "10.36",
+        "close": "9.70",
+        "high": "10.48",
+        "low": "9.63",
+        "volume": 3818866,
+        "change": "-0.95",
+        "change_percent": "-8.92",
+        "ma": {
+          "5": "10.25",
+          "10": "9.47",
+          "20": "8.05"
+        }
+      },
+      {
+        "day": "2026-03-18",
+        "open": "9.79",
+        "close": "10.45",
+        "high": "10.67",
+        "low": "9.79",
+        "volume": 5644507,
+        "change": "0.75",
+        "change_percent": "7.73",
+        "ma": {
+          "5": "10.36",
+          "10": "9.72",
+          "20": "8.28"
+        }
+      },
+      {
+        "day": "2026-03-19",
+        "open": "10.05",
+        "close": "11.11",
+        "high": "11.50",
+        "low": "10.05",
+        "volume": 6697935,
+        "change": "0.66",
+        "change_percent": "6.32",
+        "ma": {
+          "5": "10.41",
+          "10": "10.05",
+          "20": "8.54"
+        }
+      },
+      {
+        "day": "2026-03-20",
+        "open": "10.88",
+        "close": "10.71",
+        "high": "12.20",
+        "low": "10.58",
+        "volume": 6748118,
+        "change": "-0.40",
+        "change_percent": "-3.60",
+        "ma": {
+          "5": "10.52",
+          "10": "10.26",
+          "20": "8.75"
+        }
+      },
+      {
+        "day": "2026-03-23",
+        "open": "10.38",
+        "close": "10.06",
+        "high": "11.40",
+        "low": "9.90",
+        "volume": 5770322,
+        "change": "-0.65",
+        "change_percent": "-6.07",
+        "ma": {
+          "5": "10.41",
+          "10": "10.32",
+          "20": "8.95"
+        }
+      },
+      {
+        "day": "2026-03-24",
+        "open": "10.21",
+        "close": "11.07",
+        "high": "11.07",
+        "low": "9.50",
+        "volume": 6134631,
+        "change": "1.01",
+        "change_percent": "10.04",
+        "ma": {
+          "5": "10.68",
+          "10": "10.46",
+          "20": "9.16"
+        }
+      },
+      {
+        "day": "2026-03-25",
+        "open": "11.42",
+        "close": "11.25",
+        "high": "11.65",
+        "low": "11.05",
+        "volume": 7012999,
+        "change": "0.18",
+        "change_percent": "1.63",
+        "ma": {
+          "5": "10.84",
+          "10": "10.60",
+          "20": "9.40"
+        }
+      },
+      {
+        "day": "2026-03-26",
+        "open": "10.89",
+        "close": "10.44",
+        "high": "11.70",
+        "low": "10.41",
+        "volume": 5614324,
+        "change": "-0.81",
+        "change_percent": "-7.20",
+        "ma": {
+          "5": "10.71",
+          "10": "10.56",
+          "20": "9.58"
+        }
+      },
+      {
+        "day": "2026-03-27",
+        "open": "10.33",
+        "close": "10.08",
+        "high": "10.55",
+        "low": "9.83",
+        "volume": 4473706,
+        "change": "-0.36",
+        "change_percent": "-3.45",
+        "ma": {
+          "5": "10.58",
+          "10": "10.55",
+          "20": "9.72"
+        }
+      },
+      {
+        "day": "2026-03-30",
+        "open": "9.72",
+        "close": "9.15",
+        "high": "9.82",
+        "low": "9.07",
+        "volume": 4034391,
+        "change": "-0.93",
+        "change_percent": "-9.23",
+        "ma": {
+          "5": "10.40",
+          "10": "10.40",
+          "20": "9.81"
+        }
+      },
+      {
+        "day": "2026-03-31",
+        "open": "9.25",
+        "close": "8.78",
+        "high": "9.45",
+        "low": "8.77",
+        "volume": 3156607,
+        "change": "-0.37",
+        "change_percent": "-4.04",
+        "ma": {
+          "5": "9.94",
+          "10": "10.31",
+          "20": "9.89"
+        }
+      },
+      {
+        "day": "2026-04-01",
+        "open": "9.00",
+        "close": "9.04",
+        "high": "9.28",
+        "low": "8.68",
+        "volume": 3285829,
+        "change": "0.26",
+        "change_percent": "2.96",
+        "ma": {
+          "5": "9.50",
+          "10": "10.17",
+          "20": "9.95"
+        }
+      },
+      {
+        "day": "2026-04-02",
+        "open": "8.90",
+        "close": "8.28",
+        "high": "8.95",
+        "low": "8.22",
+        "volume": 3324012,
+        "change": "-0.76",
+        "change_percent": "-8.41",
+        "ma": {
+          "5": "9.07",
+          "10": "9.89",
+          "20": "9.97"
+        }
+      },
+      {
+        "day": "2026-04-03",
+        "open": "8.30",
+        "close": "7.92",
+        "high": "8.34",
+        "low": "7.85",
+        "volume": 2462330,
+        "change": "-0.36",
+        "change_percent": "-4.35",
+        "ma": {
+          "5": "8.63",
+          "10": "9.61",
+          "20": "9.94"
+        }
+      },
+      {
+        "day": "2026-04-07",
+        "open": "8.04",
+        "close": "8.08",
+        "high": "8.20",
+        "low": "7.85",
+        "volume": 2009157,
+        "change": "0.16",
+        "change_percent": "2.02",
+        "ma": {
+          "5": "8.42",
+          "10": "9.41",
+          "20": "9.87"
+        }
+      },
+      {
+        "day": "2026-04-08",
+        "open": "8.22",
+        "close": "8.31",
+        "high": "8.39",
+        "low": "8.15",
+        "volume": 2271699,
+        "change": "0.23",
+        "change_percent": "2.85",
+        "ma": {
+          "5": "8.33",
+          "10": "9.13",
+          "20": "9.80"
+        }
+      },
+      {
+        "day": "2026-04-09",
+        "open": "8.20",
+        "close": "8.09",
+        "high": "8.23",
+        "low": "8.04",
+        "volume": 1636867,
+        "change": "-0.22",
+        "change_percent": "-2.65",
+        "ma": {
+          "5": "8.14",
+          "10": "8.82",
+          "20": "9.71"
+        }
+      },
+      {
+        "day": "2026-04-10",
+        "open": "8.20",
+        "close": "7.99",
+        "high": "8.24",
+        "low": "7.95",
+        "volume": 1628266,
+        "change": "-0.10",
+        "change_percent": "-1.24",
+        "ma": {
+          "5": "8.08",
+          "10": "8.57",
+          "20": "9.57"
+        }
+      },
+      {
+        "day": "2026-04-13",
+        "open": "7.90",
+        "close": "8.26",
+        "high": "8.28",
+        "low": "7.89",
+        "volume": 2105415,
+        "change": "0.27",
+        "change_percent": "3.38",
+        "ma": {
+          "5": "8.15",
+          "10": "8.39",
+          "20": "9.47"
+        }
+      },
+      {
+        "day": "2026-04-14",
+        "open": "8.30",
+        "close": "8.37",
+        "high": "8.59",
+        "low": "8.25",
+        "volume": 2424207,
+        "change": "0.11",
+        "change_percent": "1.33",
+        "ma": {
+          "5": "8.20",
+          "10": "8.31",
+          "20": "9.36"
+        }
+      },
+      {
+        "day": "2026-04-15",
+        "open": "8.44",
+        "close": "8.84",
+        "high": "9.09",
+        "low": "8.17",
+        "volume": 4049416,
+        "change": "0.47",
+        "change_percent": "5.62",
+        "ma": {
+          "5": "8.31",
+          "10": "8.32",
+          "20": "9.31"
+        }
+      },
+      {
+        "day": "2026-04-16",
+        "open": "8.76",
+        "close": "8.86",
+        "high": "9.09",
+        "low": "8.41",
+        "volume": 3840059,
+        "change": "0.02",
+        "change_percent": "0.23",
+        "ma": {
+          "5": "8.46",
+          "10": "8.30",
+          "20": "9.23"
+        }
+      },
+      {
+        "day": "2026-04-17",
+        "open": "8.71",
+        "close": "9.08",
+        "high": "9.30",
+        "low": "8.71",
+        "volume": 3358484,
+        "change": "0.22",
+        "change_percent": "2.48",
+        "ma": {
+          "5": "8.68",
+          "10": "8.38",
+          "20": "9.13"
+        }
+      },
+      {
+        "day": "2026-04-20",
+        "open": "8.90",
+        "close": "9.39",
+        "high": "9.45",
+        "low": "8.85",
+        "volume": 3995967,
+        "change": "0.31",
+        "change_percent": "3.41",
+        "ma": {
+          "5": "8.91",
+          "10": "8.53",
+          "20": "9.07"
+        }
+      },
+      {
+        "day": "2026-04-21",
+        "open": "9.40",
+        "close": "9.12",
+        "high": "9.53",
+        "low": "8.85",
+        "volume": 3568933,
+        "change": "-0.27",
+        "change_percent": "-2.88",
+        "ma": {
+          "5": "9.06",
+          "10": "8.63",
+          "20": "9.02"
+        }
+      },
+      {
+        "day": "2026-04-22",
+        "open": "8.93",
+        "close": "9.04",
+        "high": "9.35",
+        "low": "8.90",
+        "volume": 2549783,
+        "change": "-0.08",
+        "change_percent": "-0.88",
+        "ma": {
+          "5": "9.10",
+          "10": "8.70",
+          "20": "8.92"
+        }
+      },
+      {
+        "day": "2026-04-23",
+        "open": "9.19",
+        "close": "9.58",
+        "high": "9.89",
+        "low": "8.95",
+        "volume": 4148719,
+        "change": "0.54",
+        "change_percent": "5.97",
+        "ma": {
+          "5": "9.24",
+          "10": "8.85",
+          "20": "8.84"
+        }
+      },
+      {
+        "day": "2026-04-24",
+        "open": "9.39",
+        "close": "8.88",
+        "high": "9.50",
+        "low": "8.87",
+        "volume": 2839109,
+        "change": "-0.70",
+        "change_percent": "-7.31",
+        "ma": {
+          "5": "9.20",
+          "10": "8.94",
+          "20": "8.76"
+        }
+      },
+      {
+        "day": "2026-04-27",
+        "open": "8.61",
+        "close": "8.57",
+        "high": "8.81",
+        "low": "8.21",
+        "volume": 1866738,
+        "change": "-0.31",
+        "change_percent": "-3.49",
+        "ma": {
+          "5": "9.04",
+          "10": "8.97",
+          "20": "8.68"
+        }
+      },
+      {
+        "day": "2026-04-28",
+        "open": "8.45",
+        "close": "8.34",
+        "high": "8.69",
+        "low": "8.25",
+        "volume": 1724439,
+        "change": "-0.23",
+        "change_percent": "-2.68",
+        "ma": {
+          "5": "8.88",
+          "10": "8.97",
+          "20": "8.64"
+        }
+      },
+      {
+        "day": "2026-04-29",
+        "open": "8.25",
+        "close": "8.67",
+        "high": "8.88",
+        "low": "8.18",
+        "volume": 2255257,
+        "change": "0.33",
+        "change_percent": "3.96",
+        "ma": {
+          "5": "8.81",
+          "10": "8.95",
+          "20": "8.64"
+        }
+      },
+      {
+        "day": "2026-04-30",
+        "open": "8.35",
+        "close": "7.80",
+        "high": "8.47",
+        "low": "7.80",
+        "volume": 2647864,
+        "change": "-0.87",
+        "change_percent": "-10.03",
+        "ma": {
+          "5": "8.45",
+          "10": "8.85",
+          "20": "8.57"
+        }
+      },
+      {
+        "day": "2026-05-06",
+        "open": "7.80",
+        "close": "8.58",
+        "high": "8.58",
+        "low": "7.79",
+        "volume": 2835970,
+        "change": "0.78",
+        "change_percent": "10.00",
+        "ma": {
+          "5": "8.39",
+          "10": "8.80",
+          "20": "8.59"
+        }
+      },
+      {
+        "day": "2026-05-07",
+        "open": "8.60",
+        "close": "8.85",
+        "high": "8.94",
+        "low": "8.47",
+        "volume": 2666566,
+        "change": "0.27",
+        "change_percent": "3.15",
+        "ma": {
+          "5": "8.45",
+          "10": "8.74",
+          "20": "8.64"
+        }
+      },
+      {
+        "day": "2026-05-08",
+        "open": "8.74",
+        "close": "8.78",
+        "high": "8.97",
+        "low": "8.65",
+        "volume": 2005289,
+        "change": "-0.07",
+        "change_percent": "-0.79",
+        "ma": {
+          "5": "8.54",
+          "10": "8.71",
+          "20": "8.67"
+        }
+      },
+      {
+        "day": "2026-05-11",
+        "open": "8.96",
+        "close": "8.82",
+        "high": "9.16",
+        "low": "8.77",
+        "volume": 1919458,
+        "change": "0.04",
+        "change_percent": "0.46",
+        "ma": {
+          "5": "8.57",
+          "10": "8.69",
+          "20": "8.70"
+        }
+      },
+      {
+        "day": "2026-05-12",
+        "open": "8.80",
+        "close": "9.00",
+        "high": "9.17",
+        "low": "8.50",
+        "volume": 2692538,
+        "change": "0.18",
+        "change_percent": "2.04",
+        "ma": {
+          "5": "8.81",
+          "10": "8.63",
+          "20": "8.74"
+        }
+      },
+      {
+        "day": "2026-05-13",
+        "open": "9.15",
+        "close": "9.45",
+        "high": "9.82",
+        "low": "9.14",
+        "volume": 3700996,
+        "change": "0.45",
+        "change_percent": "5.00",
+        "ma": {
+          "5": "8.98",
+          "10": "8.69",
+          "20": "8.81"
+        }
+      },
+      {
+        "day": "2026-05-14",
+        "open": "9.54",
+        "close": "8.96",
+        "high": "9.98",
+        "low": "8.95",
+        "volume": 3445610,
+        "change": "-0.49",
+        "change_percent": "-5.19",
+        "ma": {
+          "5": "9.00",
+          "10": "8.72",
+          "20": "8.85"
+        }
+      },
+      {
+        "day": "2026-05-15",
+        "open": "8.78",
+        "close": "8.49",
+        "high": "9.03",
+        "low": "8.38",
+        "volume": 2439351,
+        "change": "-0.47",
+        "change_percent": "-5.25",
+        "ma": {
+          "5": "8.94",
+          "10": "8.74",
+          "20": "8.86"
+        }
+      },
+      {
+        "day": "2026-05-18",
+        "open": "8.33",
+        "close": "8.36",
+        "high": "8.70",
+        "low": "8.30",
+        "volume": 1358100,
+        "change": "-0.13",
+        "change_percent": "-1.53",
+        "ma": {
+          "5": "8.85",
+          "10": "8.71",
+          "20": "8.83"
+        }
+      },
+      {
+        "day": "2026-05-19",
+        "open": "8.32",
+        "close": "8.73",
+        "high": "8.98",
+        "low": "8.09",
+        "volume": 2100292,
+        "change": "0.37",
+        "change_percent": "4.43",
+        "ma": {
+          "5": "8.80",
+          "10": "8.80",
+          "20": "8.82"
+        }
+      },
+      {
+        "day": "2026-05-20",
+        "open": "8.58",
+        "close": "8.14",
+        "high": "8.58",
+        "low": "8.01",
+        "volume": 1848387,
+        "change": "-0.59",
+        "change_percent": "-6.76",
+        "ma": {
+          "5": "8.54",
+          "10": "8.76",
+          "20": "8.78"
+        }
+      },
+      {
+        "day": "2026-05-21",
+        "open": "8.02",
+        "close": "8.17",
+        "high": "8.60",
+        "low": "8.01",
+        "volume": 1581675,
+        "change": "0.03",
+        "change_percent": "0.37",
+        "ma": {
+          "5": "8.38",
+          "10": "8.69",
+          "20": "8.72"
+        }
+      },
+      {
+        "day": "2026-05-22",
+        "open": "8.08",
+        "close": "8.13",
+        "high": "8.22",
+        "low": "7.92",
+        "volume": 1057113,
+        "change": "-0.04",
+        "change_percent": "-0.49",
+        "ma": {
+          "5": "8.31",
+          "10": "8.62",
+          "20": "8.67"
+        }
+      },
+      {
+        "day": "2026-05-25",
+        "open": "8.15",
+        "close": "8.41",
+        "high": "8.58",
+        "low": "8.15",
+        "volume": 1676267,
+        "change": "0.28",
+        "change_percent": "3.44",
+        "ma": {
+          "5": "8.32",
+          "10": "8.58",
+          "20": "8.64"
+        }
+      },
+      {
+        "day": "2026-05-26",
+        "open": "8.33",
+        "close": "8.06",
+        "high": "8.33",
+        "low": "7.98",
+        "volume": 1297048,
+        "change": "-0.35",
+        "change_percent": "-4.16",
+        "ma": {
+          "5": "8.18",
+          "10": "8.49",
+          "20": "8.56"
+        }
+      },
+      {
+        "day": "2026-05-27",
+        "open": "7.98",
+        "close": "8.05",
+        "high": "8.16",
+        "low": "7.85",
+        "volume": 1116329,
+        "change": "-0.01",
+        "change_percent": "-0.12",
+        "ma": {
+          "5": "8.16",
+          "10": "8.35",
+          "20": "8.52"
+        }
+      },
+      {
+        "day": "2026-05-28",
+        "open": "8.09",
+        "close": "8.17",
+        "high": "8.33",
+        "low": "8.01",
+        "volume": 1359969,
+        "change": "0.12",
+        "change_percent": "1.49",
+        "ma": {
+          "5": "8.16",
+          "10": "8.27",
+          "20": "8.50"
+        }
+      },
+      {
+        "day": "2026-05-29",
+        "open": "8.14",
+        "close": "8.11",
+        "high": "8.45",
+        "low": "8.03",
+        "volume": 1631494,
+        "change": "-0.06",
+        "change_percent": "-0.73",
+        "ma": {
+          "5": "8.16",
+          "10": "8.23",
+          "20": "8.49"
+        }
+      },
+      {
+        "day": "2026-06-01",
+        "open": "8.23",
+        "close": "8.15",
+        "high": "8.26",
+        "low": "7.61",
+        "volume": 1461816,
+        "change": "0.04",
+        "change_percent": "0.49",
+        "ma": {
+          "5": "8.11",
+          "10": "8.21",
+          "20": "8.46"
+        }
+      },
+      {
+        "day": "2026-06-02",
+        "open": "8.01",
+        "close": "7.99",
+        "high": "8.14",
+        "low": "7.66",
+        "volume": 1432137,
+        "change": "-0.16",
+        "change_percent": "-1.96",
+        "ma": {
+          "5": "8.09",
+          "10": "8.14",
+          "20": "8.47"
+        }
+      },
+      {
+        "day": "2026-06-03",
+        "open": "7.90",
+        "close": "8.25",
+        "high": "8.49",
+        "low": "7.71",
+        "volume": 2373516,
+        "change": "0.26",
+        "change_percent": "3.25",
+        "ma": {
+          "5": "8.13",
+          "10": "8.15",
+          "20": "8.45"
+        }
+      },
+      {
+        "day": "2026-06-04",
+        "open": "8.11",
+        "close": "8.62",
+        "high": "8.74",
+        "low": "8.06",
+        "volume": 2731853,
+        "change": "0.37",
+        "change_percent": "4.48",
+        "ma": {
+          "5": "8.22",
+          "10": "8.19",
+          "20": "8.44"
+        }
+      },
+      {
+        "day": "2026-06-05",
+        "open": "8.50",
+        "close": "8.05",
+        "high": "8.80",
+        "low": "8.01",
+        "volume": 2427157,
+        "change": "-0.57",
+        "change_percent": "-6.61",
+        "ma": {
+          "5": "8.21",
+          "10": "8.19",
+          "20": "8.41"
+        }
+      },
+      {
+        "day": "2026-06-08",
+        "open": "7.70",
+        "close": "7.33",
+        "high": "7.98",
+        "low": "7.32",
+        "volume": 1494343,
+        "change": "-0.72",
+        "change_percent": "-8.94",
+        "ma": {
+          "5": "8.05",
+          "10": "8.08",
+          "20": "8.33"
+        }
+      }
+    ],
+    "selected_day": "2026-06-08",
+    "ma_periods": [
+      "5",
+      "10",
+      "20"
+    ],
+    "levels": [
+      {
+        "type": "support",
+        "label": "日内低点 / 5日低点 / 10日低点 / 20日低点 / 30日低点",
+        "price": "7.32"
+      },
+      {
+        "type": "support",
+        "label": "日线拐点",
+        "price": "7.08"
+      },
+      {
+        "type": "resistance",
+        "label": "日线拐点",
+        "price": "7.88"
+      },
+      {
+        "type": "resistance",
+        "label": "日内高点",
+        "price": "7.98"
+      },
+      {
+        "type": "resistance",
+        "label": "昨收 / MA5",
+        "price": "8.05"
+      },
+      {
+        "type": "resistance",
+        "label": "MA10",
+        "price": "8.08"
+      },
+      {
+        "type": "resistance",
+        "label": "MA20",
+        "price": "8.33"
+      }
+    ],
+    "source": "tencent_daily",
+    "hint": "日线图显示最近K线、成交量、均线以及当前策略使用的承接/压力位；切回分时可查看当日B/S触达。"
+  },
+  "intraday_chart": {
+    "trade_day": "2026-06-08",
+    "strategy_scope": "today_intraday",
+    "strategy_date": "2026-06-08",
+    "points": [
+      {
+        "time": "2026-06-08 09:30",
+        "open": "7.70",
+        "close": "7.78",
+        "high": "7.78",
+        "low": "7.70",
+        "volume": 0,
+        "amount": "0.00",
+        "average_price": null
+      },
+      {
+        "time": "2026-06-08 09:31",
+        "open": "7.78",
+        "close": "7.78",
+        "high": "7.83",
+        "low": "7.77",
+        "volume": 44867,
+        "amount": "34906526.94",
+        "average_price": "7.78"
+      },
+      {
+        "time": "2026-06-08 09:32",
+        "open": "7.78",
+        "close": "7.80",
+        "high": "7.80",
+        "low": "7.76",
+        "volume": 25732,
+        "amount": "20070960.49",
+        "average_price": "7.79"
+      },
+      {
+        "time": "2026-06-08 09:33",
+        "open": "7.80",
+        "close": "7.85",
+        "high": "7.86",
+        "low": "7.80",
+        "volume": 23241,
+        "amount": "18244184.78",
+        "average_price": "7.80"
+      },
+      {
+        "time": "2026-06-08 09:34",
+        "open": "7.85",
+        "close": "7.93",
+        "high": "7.93",
+        "low": "7.85",
+        "volume": 13245,
+        "amount": "10503284.77",
+        "average_price": "7.82"
+      },
+      {
+        "time": "2026-06-08 09:35",
+        "open": "7.92",
+        "close": "7.95",
+        "high": "7.97",
+        "low": "7.91",
+        "volume": 17909,
+        "amount": "14237654.66",
+        "average_price": "7.84"
+      },
+      {
+        "time": "2026-06-08 09:36",
+        "open": "7.96",
+        "close": "7.93",
+        "high": "7.97",
+        "low": "7.90",
+        "volume": 15637,
+        "amount": "12400140.73",
+        "average_price": "7.85"
+      },
+      {
+        "time": "2026-06-08 09:37",
+        "open": "7.92",
+        "close": "7.87",
+        "high": "7.92",
+        "low": "7.86",
+        "volume": 14416,
+        "amount": "11345391.84",
+        "average_price": "7.85"
+      },
+      {
+        "time": "2026-06-08 09:38",
+        "open": "7.88",
+        "close": "7.97",
+        "high": "7.97",
+        "low": "7.87",
+        "volume": 13843,
+        "amount": "11032870.71",
+        "average_price": "7.86"
+      },
+      {
+        "time": "2026-06-08 09:39",
+        "open": "7.97",
+        "close": "7.91",
+        "high": "7.97",
+        "low": "7.91",
+        "volume": 9785,
+        "amount": "7739934.85",
+        "average_price": "7.86"
+      },
+      {
+        "time": "2026-06-08 09:40",
+        "open": "7.92",
+        "close": "7.90",
+        "high": "7.93",
+        "low": "7.88",
+        "volume": 11574,
+        "amount": "9143460.11",
+        "average_price": "7.86"
+      },
+      {
+        "time": "2026-06-08 09:41",
+        "open": "7.88",
+        "close": "7.94",
+        "high": "7.95",
+        "low": "7.88",
+        "volume": 7350,
+        "amount": "5835900.04",
+        "average_price": "7.87"
+      },
+      {
+        "time": "2026-06-08 09:42",
+        "open": "7.93",
+        "close": "7.93",
+        "high": "7.94",
+        "low": "7.93",
+        "volume": 6706,
+        "amount": "5317857.88",
+        "average_price": "7.87"
+      },
+      {
+        "time": "2026-06-08 09:43",
+        "open": "7.92",
+        "close": "7.90",
+        "high": "7.92",
+        "low": "7.90",
+        "volume": 7266,
+        "amount": "5740140.07",
+        "average_price": "7.87"
+      },
+      {
+        "time": "2026-06-08 09:44",
+        "open": "7.90",
+        "close": "7.87",
+        "high": "7.90",
+        "low": "7.87",
+        "volume": 12646,
+        "amount": "9952401.86",
+        "average_price": "7.87"
+      },
+      {
+        "time": "2026-06-08 09:45",
+        "open": "7.86",
+        "close": "7.84",
+        "high": "7.87",
+        "low": "7.84",
+        "volume": 17949,
+        "amount": "14072016.27",
+        "average_price": "7.87"
+      },
+      {
+        "time": "2026-06-08 09:46",
+        "open": "7.84",
+        "close": "7.87",
+        "high": "7.87",
+        "low": "7.84",
+        "volume": 9916,
+        "amount": "7803891.89",
+        "average_price": "7.87"
+      },
+      {
+        "time": "2026-06-08 09:47",
+        "open": "7.88",
+        "close": "7.88",
+        "high": "7.90",
+        "low": "7.87",
+        "volume": 6060,
+        "amount": "4775280.07",
+        "average_price": "7.87"
+      },
+      {
+        "time": "2026-06-08 09:48",
+        "open": "7.87",
+        "close": "7.83",
+        "high": "7.87",
+        "low": "7.83",
+        "volume": 13859,
+        "amount": "10851596.89",
+        "average_price": "7.87"
+      },
+      {
+        "time": "2026-06-08 09:49",
+        "open": "7.83",
+        "close": "7.84",
+        "high": "7.85",
+        "low": "7.83",
+        "volume": 9881,
+        "amount": "7746704.15",
+        "average_price": "7.87"
+      },
+      {
+        "time": "2026-06-08 09:50",
+        "open": "7.84",
+        "close": "7.81",
+        "high": "7.84",
+        "low": "7.81",
+        "volume": 11214,
+        "amount": "8758133.94",
+        "average_price": "7.86"
+      },
+      {
+        "time": "2026-06-08 09:51",
+        "open": "7.81",
+        "close": "7.79",
+        "high": "7.81",
+        "low": "7.79",
+        "volume": 18110,
+        "amount": "14107689.93",
+        "average_price": "7.86"
+      },
+      {
+        "time": "2026-06-08 09:52",
+        "open": "7.79",
+        "close": "7.83",
+        "high": "7.83",
+        "low": "7.78",
+        "volume": 11981,
+        "amount": "9381122.91",
+        "average_price": "7.86"
+      },
+      {
+        "time": "2026-06-08 09:53",
+        "open": "7.83",
+        "close": "7.80",
+        "high": "7.84",
+        "low": "7.80",
+        "volume": 8658,
+        "amount": "6753240.17",
+        "average_price": "7.86"
+      },
+      {
+        "time": "2026-06-08 09:54",
+        "open": "7.80",
+        "close": "7.80",
+        "high": "7.80",
+        "low": "7.79",
+        "volume": 9296,
+        "amount": "7250880.18",
+        "average_price": "7.86"
+      },
+      {
+        "time": "2026-06-08 09:55",
+        "open": "7.79",
+        "close": "7.82",
+        "high": "7.82",
+        "low": "7.79",
+        "volume": 7585,
+        "amount": "5931470.13",
+        "average_price": "7.85"
+      },
+      {
+        "time": "2026-06-08 09:56",
+        "open": "7.83",
+        "close": "7.82",
+        "high": "7.83",
+        "low": "7.82",
+        "volume": 4924,
+        "amount": "3850568.08",
+        "average_price": "7.85"
+      },
+      {
+        "time": "2026-06-08 09:57",
+        "open": "7.83",
+        "close": "7.83",
+        "high": "7.84",
+        "low": "7.82",
+        "volume": 3500,
+        "amount": "2740499.97",
+        "average_price": "7.85"
+      },
+      {
+        "time": "2026-06-08 09:58",
+        "open": "7.84",
+        "close": "7.85",
+        "high": "7.85",
+        "low": "7.83",
+        "volume": 3903,
+        "amount": "3063854.96",
+        "average_price": "7.85"
+      },
+      {
+        "time": "2026-06-08 09:59",
+        "open": "7.85",
+        "close": "7.83",
+        "high": "7.85",
+        "low": "7.83",
+        "volume": 7875,
+        "amount": "6166124.94",
+        "average_price": "7.85"
+      },
+      {
+        "time": "2026-06-08 10:00",
+        "open": "7.83",
+        "close": "7.83",
+        "high": "7.84",
+        "low": "7.82",
+        "volume": 3719,
+        "amount": "2911976.97",
+        "average_price": "7.85"
+      },
+      {
+        "time": "2026-06-08 10:01",
+        "open": "7.83",
+        "close": "7.81",
+        "high": "7.83",
+        "low": "7.81",
+        "volume": 5553,
+        "amount": "4336892.97",
+        "average_price": "7.85"
+      },
+      {
+        "time": "2026-06-08 10:02",
+        "open": "7.82",
+        "close": "7.81",
+        "high": "7.82",
+        "low": "7.81",
+        "volume": 5971,
+        "amount": "4663350.97",
+        "average_price": "7.85"
+      },
+      {
+        "time": "2026-06-08 10:03",
+        "open": "7.81",
+        "close": "7.80",
+        "high": "7.81",
+        "low": "7.80",
+        "volume": 6677,
+        "amount": "5208060.13",
+        "average_price": "7.85"
+      },
+      {
+        "time": "2026-06-08 10:04",
+        "open": "7.80",
+        "close": "7.77",
+        "high": "7.80",
+        "low": "7.77",
+        "volume": 22249,
+        "amount": "17287472.96",
+        "average_price": "7.85"
+      },
+      {
+        "time": "2026-06-08 10:05",
+        "open": "7.77",
+        "close": "7.76",
+        "high": "7.77",
+        "low": "7.75",
+        "volume": 10559,
+        "amount": "8193784.24",
+        "average_price": "7.84"
+      },
+      {
+        "time": "2026-06-08 10:06",
+        "open": "7.77",
+        "close": "7.78",
+        "high": "7.78",
+        "low": "7.76",
+        "volume": 9217,
+        "amount": "7170826.19",
+        "average_price": "7.84"
+      },
+      {
+        "time": "2026-06-08 10:07",
+        "open": "7.79",
+        "close": "7.79",
+        "high": "7.79",
+        "low": "7.79",
+        "volume": 4446,
+        "amount": "3463433.98",
+        "average_price": "7.84"
+      },
+      {
+        "time": "2026-06-08 10:08",
+        "open": "7.79",
+        "close": "7.80",
+        "high": "7.81",
+        "low": "7.79",
+        "volume": 5894,
+        "amount": "4597320.11",
+        "average_price": "7.84"
+      },
+      {
+        "time": "2026-06-08 10:09",
+        "open": "7.80",
+        "close": "7.79",
+        "high": "7.81",
+        "low": "7.79",
+        "volume": 5926,
+        "amount": "4616353.98",
+        "average_price": "7.84"
+      },
+      {
+        "time": "2026-06-08 10:10",
+        "open": "7.80",
+        "close": "7.79",
+        "high": "7.80",
+        "low": "7.79",
+        "volume": 3819,
+        "amount": "2975000.99",
+        "average_price": "7.84"
+      },
+      {
+        "time": "2026-06-08 10:11",
+        "open": "7.80",
+        "close": "7.80",
+        "high": "7.81",
+        "low": "7.79",
+        "volume": 4843,
+        "amount": "3777540.09",
+        "average_price": "7.84"
+      },
+      {
+        "time": "2026-06-08 10:12",
+        "open": "7.80",
+        "close": "7.79",
+        "high": "7.80",
+        "low": "7.79",
+        "volume": 3378,
+        "amount": "2631461.99",
+        "average_price": "7.84"
+      },
+      {
+        "time": "2026-06-08 10:13",
+        "open": "7.79",
+        "close": "7.79",
+        "high": "7.80",
+        "low": "7.79",
+        "volume": 3306,
+        "amount": "2575373.99",
+        "average_price": "7.84"
+      },
+      {
+        "time": "2026-06-08 10:14",
+        "open": "7.79",
+        "close": "7.79",
+        "high": "7.80",
+        "low": "7.79",
+        "volume": 5403,
+        "amount": "4208936.98",
+        "average_price": "7.84"
+      },
+      {
+        "time": "2026-06-08 10:15",
+        "open": "7.79",
+        "close": "7.79",
+        "high": "7.80",
+        "low": "7.79",
+        "volume": 3657,
+        "amount": "2848802.99",
+        "average_price": "7.84"
+      },
+      {
+        "time": "2026-06-08 10:16",
+        "open": "7.80",
+        "close": "7.80",
+        "high": "7.80",
+        "low": "7.79",
+        "volume": 3698,
+        "amount": "2884440.07",
+        "average_price": "7.84"
+      },
+      {
+        "time": "2026-06-08 10:17",
+        "open": "7.79",
+        "close": "7.79",
+        "high": "7.80",
+        "low": "7.79",
+        "volume": 3828,
+        "amount": "2982011.99",
+        "average_price": "7.84"
+      },
+      {
+        "time": "2026-06-08 10:18",
+        "open": "7.80",
+        "close": "7.79",
+        "high": "7.80",
+        "low": "7.79",
+        "volume": 3264,
+        "amount": "2542655.99",
+        "average_price": "7.84"
+      },
+      {
+        "time": "2026-06-08 10:19",
+        "open": "7.80",
+        "close": "7.79",
+        "high": "7.80",
+        "low": "7.79",
+        "volume": 4380,
+        "amount": "3412019.98",
+        "average_price": "7.84"
+      },
+      {
+        "time": "2026-06-08 10:20",
+        "open": "7.79",
+        "close": "7.80",
+        "high": "7.80",
+        "low": "7.79",
+        "volume": 5185,
+        "amount": "4044300.10",
+        "average_price": "7.84"
+      },
+      {
+        "time": "2026-06-08 10:21",
+        "open": "7.80",
+        "close": "7.79",
+        "high": "7.80",
+        "low": "7.79",
+        "volume": 4819,
+        "amount": "3754000.98",
+        "average_price": "7.84"
+      },
+      {
+        "time": "2026-06-08 10:22",
+        "open": "7.78",
+        "close": "7.78",
+        "high": "7.79",
+        "low": "7.78",
+        "volume": 2726,
+        "amount": "2120828.06",
+        "average_price": "7.84"
+      },
+      {
+        "time": "2026-06-08 10:23",
+        "open": "7.78",
+        "close": "7.79",
+        "high": "7.79",
+        "low": "7.78",
+        "volume": 3572,
+        "amount": "2782587.99",
+        "average_price": "7.84"
+      },
+      {
+        "time": "2026-06-08 10:24",
+        "open": "7.79",
+        "close": "7.78",
+        "high": "7.79",
+        "low": "7.78",
+        "volume": 4938,
+        "amount": "3841764.10",
+        "average_price": "7.84"
+      },
+      {
+        "time": "2026-06-08 10:25",
+        "open": "7.78",
+        "close": "7.79",
+        "high": "7.79",
+        "low": "7.78",
+        "volume": 3838,
+        "amount": "2989801.99",
+        "average_price": "7.83"
+      },
+      {
+        "time": "2026-06-08 10:26",
+        "open": "7.78",
+        "close": "7.77",
+        "high": "7.78",
+        "low": "7.77",
+        "volume": 6856,
+        "amount": "5327111.99",
+        "average_price": "7.83"
+      },
+      {
+        "time": "2026-06-08 10:27",
+        "open": "7.77",
+        "close": "7.76",
+        "high": "7.77",
+        "low": "7.76",
+        "volume": 7289,
+        "amount": "5656264.17",
+        "average_price": "7.83"
+      },
+      {
+        "time": "2026-06-08 10:28",
+        "open": "7.76",
+        "close": "7.77",
+        "high": "7.77",
+        "low": "7.76",
+        "volume": 6698,
+        "amount": "5204345.99",
+        "average_price": "7.83"
+      },
+      {
+        "time": "2026-06-08 10:29",
+        "open": "7.76",
+        "close": "7.76",
+        "high": "7.77",
+        "low": "7.76",
+        "volume": 6130,
+        "amount": "4756880.14",
+        "average_price": "7.83"
+      },
+      {
+        "time": "2026-06-08 10:30",
+        "open": "7.76",
+        "close": "7.77",
+        "high": "7.77",
+        "low": "7.76",
+        "volume": 3913,
+        "amount": "3040400.99",
+        "average_price": "7.83"
+      },
+      {
+        "time": "2026-06-08 10:31",
+        "open": "7.77",
+        "close": "7.76",
+        "high": "7.77",
+        "low": "7.76",
+        "volume": 6539,
+        "amount": "5074264.15",
+        "average_price": "7.83"
+      },
+      {
+        "time": "2026-06-08 10:32",
+        "open": "7.77",
+        "close": "7.76",
+        "high": "7.77",
+        "low": "7.76",
+        "volume": 4114,
+        "amount": "3192464.09",
+        "average_price": "7.83"
+      },
+      {
+        "time": "2026-06-08 10:33",
+        "open": "7.76",
+        "close": "7.77",
+        "high": "7.77",
+        "low": "7.76",
+        "volume": 2222,
+        "amount": "1726494.00",
+        "average_price": "7.83"
+      },
+      {
+        "time": "2026-06-08 10:34",
+        "open": "7.77",
+        "close": "7.76",
+        "high": "7.77",
+        "low": "7.76",
+        "volume": 4929,
+        "amount": "3824904.11",
+        "average_price": "7.83"
+      },
+      {
+        "time": "2026-06-08 10:35",
+        "open": "7.76",
+        "close": "7.77",
+        "high": "7.77",
+        "low": "7.76",
+        "volume": 4052,
+        "amount": "3148403.99",
+        "average_price": "7.83"
+      },
+      {
+        "time": "2026-06-08 10:36",
+        "open": "7.77",
+        "close": "7.77",
+        "high": "7.77",
+        "low": "7.76",
+        "volume": 4913,
+        "amount": "3817400.99",
+        "average_price": "7.83"
+      },
+      {
+        "time": "2026-06-08 10:37",
+        "open": "7.77",
+        "close": "7.79",
+        "high": "7.79",
+        "low": "7.77",
+        "volume": 3467,
+        "amount": "2700792.99",
+        "average_price": "7.83"
+      },
+      {
+        "time": "2026-06-08 10:38",
+        "open": "7.78",
+        "close": "7.79",
+        "high": "7.79",
+        "low": "7.78",
+        "volume": 3467,
+        "amount": "2700792.99",
+        "average_price": "7.83"
+      },
+      {
+        "time": "2026-06-08 10:39",
+        "open": "7.79",
+        "close": "7.80",
+        "high": "7.80",
+        "low": "7.79",
+        "volume": 2855,
+        "amount": "2226900.05",
+        "average_price": "7.83"
+      },
+      {
+        "time": "2026-06-08 10:40",
+        "open": "7.79",
+        "close": "7.78",
+        "high": "7.80",
+        "low": "7.78",
+        "volume": 7917,
+        "amount": "6159426.17",
+        "average_price": "7.83"
+      },
+      {
+        "time": "2026-06-08 10:41",
+        "open": "7.78",
+        "close": "7.78",
+        "high": "7.79",
+        "low": "7.77",
+        "volume": 2570,
+        "amount": "1999460.05",
+        "average_price": "7.83"
+      },
+      {
+        "time": "2026-06-08 10:42",
+        "open": "7.78",
+        "close": "7.78",
+        "high": "7.78",
+        "low": "7.77",
+        "volume": 2272,
+        "amount": "1767616.05",
+        "average_price": "7.83"
+      },
+      {
+        "time": "2026-06-08 10:43",
+        "open": "7.78",
+        "close": "7.77",
+        "high": "7.78",
+        "low": "7.77",
+        "volume": 4244,
+        "amount": "3297587.99",
+        "average_price": "7.83"
+      },
+      {
+        "time": "2026-06-08 10:44",
+        "open": "7.77",
+        "close": "7.78",
+        "high": "7.78",
+        "low": "7.77",
+        "volume": 1841,
+        "amount": "1432298.04",
+        "average_price": "7.83"
+      },
+      {
+        "time": "2026-06-08 10:45",
+        "open": "7.78",
+        "close": "7.77",
+        "high": "7.78",
+        "low": "7.77",
+        "volume": 2051,
+        "amount": "1593627.00",
+        "average_price": "7.83"
+      },
+      {
+        "time": "2026-06-08 10:46",
+        "open": "7.78",
+        "close": "7.77",
+        "high": "7.78",
+        "low": "7.77",
+        "volume": 2788,
+        "amount": "2166275.99",
+        "average_price": "7.83"
+      },
+      {
+        "time": "2026-06-08 10:47",
+        "open": "7.78",
+        "close": "7.78",
+        "high": "7.78",
+        "low": "7.77",
+        "volume": 940,
+        "amount": "731320.02",
+        "average_price": "7.83"
+      },
+      {
+        "time": "2026-06-08 10:48",
+        "open": "7.78",
+        "close": "7.77",
+        "high": "7.78",
+        "low": "7.77",
+        "volume": 14285,
+        "amount": "11099444.97",
+        "average_price": "7.82"
+      },
+      {
+        "time": "2026-06-08 10:49",
+        "open": "7.76",
+        "close": "7.76",
+        "high": "7.77",
+        "low": "7.76",
+        "volume": 2547,
+        "amount": "1976472.06",
+        "average_price": "7.82"
+      },
+      {
+        "time": "2026-06-08 10:50",
+        "open": "7.77",
+        "close": "7.76",
+        "high": "7.77",
+        "low": "7.76",
+        "volume": 1363,
+        "amount": "1057688.03",
+        "average_price": "7.82"
+      },
+      {
+        "time": "2026-06-08 10:51",
+        "open": "7.76",
+        "close": "7.76",
+        "high": "7.77",
+        "low": "7.76",
+        "volume": 2078,
+        "amount": "1612528.05",
+        "average_price": "7.82"
+      },
+      {
+        "time": "2026-06-08 10:52",
+        "open": "7.76",
+        "close": "7.76",
+        "high": "7.77",
+        "low": "7.76",
+        "volume": 4870,
+        "amount": "3779120.11",
+        "average_price": "7.82"
+      },
+      {
+        "time": "2026-06-08 10:53",
+        "open": "7.77",
+        "close": "7.76",
+        "high": "7.77",
+        "low": "7.76",
+        "volume": 3233,
+        "amount": "2508808.07",
+        "average_price": "7.82"
+      },
+      {
+        "time": "2026-06-08 10:54",
+        "open": "7.76",
+        "close": "7.76",
+        "high": "7.77",
+        "low": "7.76",
+        "volume": 2446,
+        "amount": "1898096.06",
+        "average_price": "7.82"
+      },
+      {
+        "time": "2026-06-08 10:55",
+        "open": "7.77",
+        "close": "7.76",
+        "high": "7.77",
+        "low": "7.75",
+        "volume": 4328,
+        "amount": "3358528.10",
+        "average_price": "7.82"
+      },
+      {
+        "time": "2026-06-08 10:56",
+        "open": "7.76",
+        "close": "7.75",
+        "high": "7.76",
+        "low": "7.75",
+        "volume": 1716,
+        "amount": "1329900.00",
+        "average_price": "7.82"
+      },
+      {
+        "time": "2026-06-08 10:57",
+        "open": "7.75",
+        "close": "7.76",
+        "high": "7.76",
+        "low": "7.75",
+        "volume": 4039,
+        "amount": "3134264.09",
+        "average_price": "7.82"
+      },
+      {
+        "time": "2026-06-08 10:58",
+        "open": "7.75",
+        "close": "7.75",
+        "high": "7.76",
+        "low": "7.75",
+        "volume": 4531,
+        "amount": "3511525.00",
+        "average_price": "7.82"
+      },
+      {
+        "time": "2026-06-08 10:59",
+        "open": "7.76",
+        "close": "7.75",
+        "high": "7.76",
+        "low": "7.75",
+        "volume": 9958,
+        "amount": "7717450.00",
+        "average_price": "7.82"
+      },
+      {
+        "time": "2026-06-08 11:00",
+        "open": "7.74",
+        "close": "7.73",
+        "high": "7.75",
+        "low": "7.73",
+        "volume": 7897,
+        "amount": "6104381.02",
+        "average_price": "7.82"
+      },
+      {
+        "time": "2026-06-08 11:01",
+        "open": "7.73",
+        "close": "7.72",
+        "high": "7.74",
+        "low": "7.72",
+        "volume": 4285,
+        "amount": "3308019.91",
+        "average_price": "7.82"
+      },
+      {
+        "time": "2026-06-08 11:02",
+        "open": "7.73",
+        "close": "7.73",
+        "high": "7.73",
+        "low": "7.72",
+        "volume": 4241,
+        "amount": "3278293.01",
+        "average_price": "7.82"
+      },
+      {
+        "time": "2026-06-08 11:03",
+        "open": "7.73",
+        "close": "7.72",
+        "high": "7.73",
+        "low": "7.72",
+        "volume": 2518,
+        "amount": "1943895.95",
+        "average_price": "7.82"
+      },
+      {
+        "time": "2026-06-08 11:04",
+        "open": "7.73",
+        "close": "7.72",
+        "high": "7.73",
+        "low": "7.72",
+        "volume": 5085,
+        "amount": "3925619.89",
+        "average_price": "7.82"
+      },
+      {
+        "time": "2026-06-08 11:05",
+        "open": "7.72",
+        "close": "7.73",
+        "high": "7.74",
+        "low": "7.72",
+        "volume": 2490,
+        "amount": "1924770.00",
+        "average_price": "7.82"
+      },
+      {
+        "time": "2026-06-08 11:06",
+        "open": "7.73",
+        "close": "7.74",
+        "high": "7.74",
+        "low": "7.73",
+        "volume": 2543,
+        "amount": "1968281.94",
+        "average_price": "7.82"
+      },
+      {
+        "time": "2026-06-08 11:07",
+        "open": "7.74",
+        "close": "7.74",
+        "high": "7.74",
+        "low": "7.73",
+        "volume": 2615,
+        "amount": "2024009.94",
+        "average_price": "7.82"
+      },
+      {
+        "time": "2026-06-08 11:08",
+        "open": "7.73",
+        "close": "7.73",
+        "high": "7.74",
+        "low": "7.73",
+        "volume": 1211,
+        "amount": "936103.00",
+        "average_price": "7.82"
+      },
+      {
+        "time": "2026-06-08 11:09",
+        "open": "7.73",
+        "close": "7.73",
+        "high": "7.74",
+        "low": "7.73",
+        "volume": 2623,
+        "amount": "2027579.01",
+        "average_price": "7.81"
+      },
+      {
+        "time": "2026-06-08 11:10",
+        "open": "7.73",
+        "close": "7.72",
+        "high": "7.74",
+        "low": "7.72",
+        "volume": 2379,
+        "amount": "1836587.95",
+        "average_price": "7.81"
+      },
+      {
+        "time": "2026-06-08 11:11",
+        "open": "7.72",
+        "close": "7.73",
+        "high": "7.73",
+        "low": "7.72",
+        "volume": 2837,
+        "amount": "2193001.01",
+        "average_price": "7.81"
+      },
+      {
+        "time": "2026-06-08 11:12",
+        "open": "7.73",
+        "close": "7.72",
+        "high": "7.73",
+        "low": "7.72",
+        "volume": 2621,
+        "amount": "2023411.95",
+        "average_price": "7.81"
+      },
+      {
+        "time": "2026-06-08 11:13",
+        "open": "7.72",
+        "close": "7.72",
+        "high": "7.73",
+        "low": "7.72",
+        "volume": 2270,
+        "amount": "1752439.95",
+        "average_price": "7.81"
+      },
+      {
+        "time": "2026-06-08 11:14",
+        "open": "7.73",
+        "close": "7.71",
+        "high": "7.73",
+        "low": "7.71",
+        "volume": 3091,
+        "amount": "2383161.01",
+        "average_price": "7.81"
+      },
+      {
+        "time": "2026-06-08 11:15",
+        "open": "7.71",
+        "close": "7.72",
+        "high": "7.72",
+        "low": "7.71",
+        "volume": 4558,
+        "amount": "3518775.90",
+        "average_price": "7.81"
+      },
+      {
+        "time": "2026-06-08 11:16",
+        "open": "7.71",
+        "close": "7.72",
+        "high": "7.72",
+        "low": "7.71",
+        "volume": 2672,
+        "amount": "2062783.94",
+        "average_price": "7.81"
+      },
+      {
+        "time": "2026-06-08 11:17",
+        "open": "7.71",
+        "close": "7.72",
+        "high": "7.72",
+        "low": "7.71",
+        "volume": 3146,
+        "amount": "2428711.93",
+        "average_price": "7.81"
+      },
+      {
+        "time": "2026-06-08 11:18",
+        "open": "7.71",
+        "close": "7.72",
+        "high": "7.72",
+        "low": "7.71",
+        "volume": 3456,
+        "amount": "2668031.93",
+        "average_price": "7.81"
+      },
+      {
+        "time": "2026-06-08 11:19",
+        "open": "7.72",
+        "close": "7.71",
+        "high": "7.72",
+        "low": "7.71",
+        "volume": 3455,
+        "amount": "2663805.01",
+        "average_price": "7.81"
+      },
+      {
+        "time": "2026-06-08 11:20",
+        "open": "7.71",
+        "close": "7.74",
+        "high": "7.75",
+        "low": "7.71",
+        "volume": 5528,
+        "amount": "4278671.87",
+        "average_price": "7.81"
+      },
+      {
+        "time": "2026-06-08 11:21",
+        "open": "7.75",
+        "close": "7.76",
+        "high": "7.76",
+        "low": "7.74",
+        "volume": 3542,
+        "amount": "2748592.08",
+        "average_price": "7.81"
+      },
+      {
+        "time": "2026-06-08 11:22",
+        "open": "7.75",
+        "close": "7.76",
+        "high": "7.76",
+        "low": "7.75",
+        "volume": 1651,
+        "amount": "1281176.04",
+        "average_price": "7.81"
+      },
+      {
+        "time": "2026-06-08 11:23",
+        "open": "7.75",
+        "close": "7.75",
+        "high": "7.76",
+        "low": "7.75",
+        "volume": 1866,
+        "amount": "1446150.00",
+        "average_price": "7.81"
+      },
+      {
+        "time": "2026-06-08 11:24",
+        "open": "7.74",
+        "close": "7.75",
+        "high": "7.75",
+        "low": "7.74",
+        "volume": 609,
+        "amount": "471975.00",
+        "average_price": "7.81"
+      },
+      {
+        "time": "2026-06-08 11:25",
+        "open": "7.74",
+        "close": "7.73",
+        "high": "7.75",
+        "low": "7.73",
+        "volume": 1305,
+        "amount": "1008765.00",
+        "average_price": "7.81"
+      },
+      {
+        "time": "2026-06-08 11:26",
+        "open": "7.74",
+        "close": "7.73",
+        "high": "7.74",
+        "low": "7.73",
+        "volume": 1401,
+        "amount": "1082973.00",
+        "average_price": "7.81"
+      },
+      {
+        "time": "2026-06-08 11:27",
+        "open": "7.73",
+        "close": "7.73",
+        "high": "7.74",
+        "low": "7.73",
+        "volume": 972,
+        "amount": "751356.00",
+        "average_price": "7.81"
+      },
+      {
+        "time": "2026-06-08 11:28",
+        "open": "7.73",
+        "close": "7.73",
+        "high": "7.74",
+        "low": "7.73",
+        "volume": 1289,
+        "amount": "996397.00",
+        "average_price": "7.81"
+      },
+      {
+        "time": "2026-06-08 11:29",
+        "open": "7.73",
+        "close": "7.73",
+        "high": "7.74",
+        "low": "7.73",
+        "volume": 1393,
+        "amount": "1076789.00",
+        "average_price": "7.81"
+      },
+      {
+        "time": "2026-06-08 13:00",
+        "open": "7.73",
+        "close": "7.73",
+        "high": "7.74",
+        "low": "7.72",
+        "volume": 5111,
+        "amount": "3950803.01",
+        "average_price": "7.81"
+      },
+      {
+        "time": "2026-06-08 13:01",
+        "open": "7.73",
+        "close": "7.72",
+        "high": "7.73",
+        "low": "7.72",
+        "volume": 2018,
+        "amount": "1557895.96",
+        "average_price": "7.81"
+      },
+      {
+        "time": "2026-06-08 13:02",
+        "open": "7.72",
+        "close": "7.72",
+        "high": "7.72",
+        "low": "7.71",
+        "volume": 2721,
+        "amount": "2100611.94",
+        "average_price": "7.81"
+      },
+      {
+        "time": "2026-06-08 13:03",
+        "open": "7.72",
+        "close": "7.72",
+        "high": "7.72",
+        "low": "7.71",
+        "volume": 2391,
+        "amount": "1845851.95",
+        "average_price": "7.81"
+      },
+      {
+        "time": "2026-06-08 13:04",
+        "open": "7.72",
+        "close": "7.72",
+        "high": "7.72",
+        "low": "7.71",
+        "volume": 1236,
+        "amount": "954191.97",
+        "average_price": "7.81"
+      },
+      {
+        "time": "2026-06-08 13:05",
+        "open": "7.72",
+        "close": "7.71",
+        "high": "7.72",
+        "low": "7.70",
+        "volume": 7473,
+        "amount": "5761683.03",
+        "average_price": "7.81"
+      },
+      {
+        "time": "2026-06-08 13:06",
+        "open": "7.71",
+        "close": "7.70",
+        "high": "7.71",
+        "low": "7.70",
+        "volume": 5055,
+        "amount": "3892349.90",
+        "average_price": "7.81"
+      },
+      {
+        "time": "2026-06-08 13:07",
+        "open": "7.71",
+        "close": "7.70",
+        "high": "7.71",
+        "low": "7.69",
+        "volume": 17574,
+        "amount": "13531979.66",
+        "average_price": "7.80"
+      },
+      {
+        "time": "2026-06-08 13:08",
+        "open": "7.70",
+        "close": "7.69",
+        "high": "7.70",
+        "low": "7.68",
+        "volume": 4766,
+        "amount": "3665054.03",
+        "average_price": "7.80"
+      },
+      {
+        "time": "2026-06-08 13:09",
+        "open": "7.68",
+        "close": "7.68",
+        "high": "7.69",
+        "low": "7.68",
+        "volume": 4149,
+        "amount": "3186431.93",
+        "average_price": "7.80"
+      },
+      {
+        "time": "2026-06-08 13:10",
+        "open": "7.69",
+        "close": "7.66",
+        "high": "7.69",
+        "low": "7.66",
+        "volume": 7274,
+        "amount": "5571883.89",
+        "average_price": "7.80"
+      },
+      {
+        "time": "2026-06-08 13:11",
+        "open": "7.66",
+        "close": "7.65",
+        "high": "7.66",
+        "low": "7.65",
+        "volume": 7326,
+        "amount": "5604390.07",
+        "average_price": "7.80"
+      },
+      {
+        "time": "2026-06-08 13:12",
+        "open": "7.65",
+        "close": "7.66",
+        "high": "7.67",
+        "low": "7.65",
+        "volume": 6623,
+        "amount": "5073217.90",
+        "average_price": "7.80"
+      },
+      {
+        "time": "2026-06-08 13:13",
+        "open": "7.66",
+        "close": "7.67",
+        "high": "7.67",
+        "low": "7.66",
+        "volume": 2372,
+        "amount": "1819324.02",
+        "average_price": "7.80"
+      },
+      {
+        "time": "2026-06-08 13:14",
+        "open": "7.67",
+        "close": "7.67",
+        "high": "7.67",
+        "low": "7.66",
+        "volume": 2876,
+        "amount": "2205892.02",
+        "average_price": "7.80"
+      },
+      {
+        "time": "2026-06-08 13:15",
+        "open": "7.67",
+        "close": "7.65",
+        "high": "7.67",
+        "low": "7.65",
+        "volume": 4042,
+        "amount": "3092130.04",
+        "average_price": "7.80"
+      },
+      {
+        "time": "2026-06-08 13:16",
+        "open": "7.65",
+        "close": "7.65",
+        "high": "7.66",
+        "low": "7.65",
+        "volume": 4280,
+        "amount": "3274200.04",
+        "average_price": "7.80"
+      },
+      {
+        "time": "2026-06-08 13:17",
+        "open": "7.65",
+        "close": "7.65",
+        "high": "7.66",
+        "low": "7.65",
+        "volume": 3903,
+        "amount": "2985795.04",
+        "average_price": "7.80"
+      },
+      {
+        "time": "2026-06-08 13:18",
+        "open": "7.66",
+        "close": "7.65",
+        "high": "7.66",
+        "low": "7.65",
+        "volume": 2301,
+        "amount": "1760265.02",
+        "average_price": "7.80"
+      },
+      {
+        "time": "2026-06-08 13:19",
+        "open": "7.66",
+        "close": "7.66",
+        "high": "7.66",
+        "low": "7.65",
+        "volume": 3795,
+        "amount": "2906969.94",
+        "average_price": "7.79"
+      },
+      {
+        "time": "2026-06-08 13:20",
+        "open": "7.65",
+        "close": "7.65",
+        "high": "7.66",
+        "low": "7.65",
+        "volume": 5498,
+        "amount": "4205970.05",
+        "average_price": "7.79"
+      },
+      {
+        "time": "2026-06-08 13:21",
+        "open": "7.65",
+        "close": "7.64",
+        "high": "7.65",
+        "low": "7.63",
+        "volume": 8973,
+        "amount": "6855371.88",
+        "average_price": "7.79"
+      },
+      {
+        "time": "2026-06-08 13:22",
+        "open": "7.62",
+        "close": "7.62",
+        "high": "7.64",
+        "low": "7.62",
+        "volume": 6586,
+        "amount": "5018531.92",
+        "average_price": "7.79"
+      },
+      {
+        "time": "2026-06-08 13:23",
+        "open": "7.61",
+        "close": "7.62",
+        "high": "7.62",
+        "low": "7.61",
+        "volume": 8509,
+        "amount": "6483857.90",
+        "average_price": "7.79"
+      },
+      {
+        "time": "2026-06-08 13:24",
+        "open": "7.61",
+        "close": "7.60",
+        "high": "7.62",
+        "low": "7.60",
+        "volume": 7264,
+        "amount": "5520639.93",
+        "average_price": "7.79"
+      },
+      {
+        "time": "2026-06-08 13:25",
+        "open": "7.61",
+        "close": "7.60",
+        "high": "7.61",
+        "low": "7.60",
+        "volume": 5420,
+        "amount": "4119199.95",
+        "average_price": "7.79"
+      },
+      {
+        "time": "2026-06-08 13:26",
+        "open": "7.60",
+        "close": "7.62",
+        "high": "7.62",
+        "low": "7.60",
+        "volume": 7830,
+        "amount": "5966459.91",
+        "average_price": "7.78"
+      },
+      {
+        "time": "2026-06-08 13:27",
+        "open": "7.62",
+        "close": "7.65",
+        "high": "7.65",
+        "low": "7.62",
+        "volume": 3617,
+        "amount": "2767005.03",
+        "average_price": "7.78"
+      },
+      {
+        "time": "2026-06-08 13:28",
+        "open": "7.65",
+        "close": "7.63",
+        "high": "7.65",
+        "low": "7.62",
+        "volume": 4028,
+        "amount": "3073364.05",
+        "average_price": "7.78"
+      },
+      {
+        "time": "2026-06-08 13:29",
+        "open": "7.63",
+        "close": "7.63",
+        "high": "7.64",
+        "low": "7.63",
+        "volume": 4116,
+        "amount": "3140508.05",
+        "average_price": "7.78"
+      },
+      {
+        "time": "2026-06-08 13:30",
+        "open": "7.62",
+        "close": "7.62",
+        "high": "7.63",
+        "low": "7.61",
+        "volume": 5071,
+        "amount": "3864101.94",
+        "average_price": "7.78"
+      },
+      {
+        "time": "2026-06-08 13:31",
+        "open": "7.62",
+        "close": "7.60",
+        "high": "7.62",
+        "low": "7.60",
+        "volume": 3529,
+        "amount": "2682039.97",
+        "average_price": "7.78"
+      },
+      {
+        "time": "2026-06-08 13:32",
+        "open": "7.60",
+        "close": "7.60",
+        "high": "7.61",
+        "low": "7.60",
+        "volume": 6143,
+        "amount": "4668679.94",
+        "average_price": "7.78"
+      },
+      {
+        "time": "2026-06-08 13:33",
+        "open": "7.61",
+        "close": "7.60",
+        "high": "7.61",
+        "low": "7.60",
+        "volume": 5409,
+        "amount": "4110839.95",
+        "average_price": "7.78"
+      },
+      {
+        "time": "2026-06-08 13:34",
+        "open": "7.60",
+        "close": "7.59",
+        "high": "7.60",
+        "low": "7.59",
+        "volume": 4418,
+        "amount": "3353262.07",
+        "average_price": "7.78"
+      },
+      {
+        "time": "2026-06-08 13:35",
+        "open": "7.58",
+        "close": "7.56",
+        "high": "7.59",
+        "low": "7.56",
+        "volume": 8202,
+        "amount": "6200711.95",
+        "average_price": "7.78"
+      },
+      {
+        "time": "2026-06-08 13:36",
+        "open": "7.56",
+        "close": "7.51",
+        "high": "7.56",
+        "low": "7.51",
+        "volume": 10313,
+        "amount": "7745063.24",
+        "average_price": "7.77"
+      },
+      {
+        "time": "2026-06-08 13:37",
+        "open": "7.51",
+        "close": "7.51",
+        "high": "7.51",
+        "low": "7.50",
+        "volume": 12996,
+        "amount": "9759996.30",
+        "average_price": "7.77"
+      },
+      {
+        "time": "2026-06-08 13:38",
+        "open": "7.52",
+        "close": "7.54",
+        "high": "7.54",
+        "low": "7.52",
+        "volume": 9685,
+        "amount": "7302489.96",
+        "average_price": "7.77"
+      },
+      {
+        "time": "2026-06-08 13:39",
+        "open": "7.55",
+        "close": "7.57",
+        "high": "7.57",
+        "low": "7.54",
+        "volume": 3209,
+        "amount": "2429213.06",
+        "average_price": "7.77"
+      },
+      {
+        "time": "2026-06-08 13:40",
+        "open": "7.57",
+        "close": "7.54",
+        "high": "7.57",
+        "low": "7.54",
+        "volume": 5462,
+        "amount": "4118347.98",
+        "average_price": "7.77"
+      },
+      {
+        "time": "2026-06-08 13:41",
+        "open": "7.54",
+        "close": "7.55",
+        "high": "7.56",
+        "low": "7.54",
+        "volume": 3105,
+        "amount": "2344275.06",
+        "average_price": "7.76"
+      },
+      {
+        "time": "2026-06-08 13:42",
+        "open": "7.55",
+        "close": "7.54",
+        "high": "7.55",
+        "low": "7.54",
+        "volume": 2625,
+        "amount": "1979249.99",
+        "average_price": "7.76"
+      },
+      {
+        "time": "2026-06-08 13:43",
+        "open": "7.55",
+        "close": "7.54",
+        "high": "7.55",
+        "low": "7.53",
+        "volume": 3280,
+        "amount": "2473119.99",
+        "average_price": "7.76"
+      },
+      {
+        "time": "2026-06-08 13:44",
+        "open": "7.53",
+        "close": "7.53",
+        "high": "7.54",
+        "low": "7.52",
+        "volume": 2762,
+        "amount": "2079786.06",
+        "average_price": "7.76"
+      },
+      {
+        "time": "2026-06-08 13:45",
+        "open": "7.53",
+        "close": "7.51",
+        "high": "7.53",
+        "low": "7.51",
+        "volume": 5092,
+        "amount": "3824092.12",
+        "average_price": "7.76"
+      },
+      {
+        "time": "2026-06-08 13:46",
+        "open": "7.52",
+        "close": "7.57",
+        "high": "7.57",
+        "low": "7.51",
+        "volume": 9322,
+        "amount": "7056754.16",
+        "average_price": "7.76"
+      },
+      {
+        "time": "2026-06-08 13:47",
+        "open": "7.58",
+        "close": "7.65",
+        "high": "7.65",
+        "low": "7.58",
+        "volume": 4746,
+        "amount": "3630690.05",
+        "average_price": "7.76"
+      },
+      {
+        "time": "2026-06-08 13:48",
+        "open": "7.66",
+        "close": "7.63",
+        "high": "7.66",
+        "low": "7.63",
+        "volume": 8395,
+        "amount": "6405385.10",
+        "average_price": "7.76"
+      },
+      {
+        "time": "2026-06-08 13:49",
+        "open": "7.63",
+        "close": "7.62",
+        "high": "7.63",
+        "low": "7.60",
+        "volume": 2683,
+        "amount": "2044445.97",
+        "average_price": "7.76"
+      },
+      {
+        "time": "2026-06-08 13:50",
+        "open": "7.62",
+        "close": "7.63",
+        "high": "7.63",
+        "low": "7.61",
+        "volume": 2025,
+        "amount": "1545075.02",
+        "average_price": "7.76"
+      },
+      {
+        "time": "2026-06-08 13:51",
+        "open": "7.63",
+        "close": "7.64",
+        "high": "7.64",
+        "low": "7.62",
+        "volume": 2127,
+        "amount": "1625027.97",
+        "average_price": "7.76"
+      },
+      {
+        "time": "2026-06-08 13:52",
+        "open": "7.64",
+        "close": "7.62",
+        "high": "7.64",
+        "low": "7.62",
+        "volume": 2923,
+        "amount": "2227325.97",
+        "average_price": "7.76"
+      },
+      {
+        "time": "2026-06-08 13:53",
+        "open": "7.62",
+        "close": "7.61",
+        "high": "7.62",
+        "low": "7.60",
+        "volume": 1452,
+        "amount": "1104972.02",
+        "average_price": "7.76"
+      },
+      {
+        "time": "2026-06-08 13:54",
+        "open": "7.60",
+        "close": "7.60",
+        "high": "7.61",
+        "low": "7.60",
+        "volume": 1717,
+        "amount": "1304919.98",
+        "average_price": "7.76"
+      },
+      {
+        "time": "2026-06-08 13:55",
+        "open": "7.60",
+        "close": "7.58",
+        "high": "7.60",
+        "low": "7.58",
+        "volume": 1594,
+        "amount": "1208251.99",
+        "average_price": "7.76"
+      },
+      {
+        "time": "2026-06-08 13:56",
+        "open": "7.58",
+        "close": "7.57",
+        "high": "7.59",
+        "low": "7.57",
+        "volume": 1693,
+        "amount": "1281601.03",
+        "average_price": "7.76"
+      },
+      {
+        "time": "2026-06-08 13:57",
+        "open": "7.57",
+        "close": "7.58",
+        "high": "7.58",
+        "low": "7.57",
+        "volume": 2686,
+        "amount": "2035987.98",
+        "average_price": "7.76"
+      },
+      {
+        "time": "2026-06-08 13:58",
+        "open": "7.58",
+        "close": "7.60",
+        "high": "7.60",
+        "low": "7.58",
+        "volume": 3442,
+        "amount": "2615919.97",
+        "average_price": "7.76"
+      },
+      {
+        "time": "2026-06-08 13:59",
+        "open": "7.60",
+        "close": "7.60",
+        "high": "7.61",
+        "low": "7.60",
+        "volume": 1585,
+        "amount": "1204599.98",
+        "average_price": "7.75"
+      },
+      {
+        "time": "2026-06-08 14:00",
+        "open": "7.61",
+        "close": "7.59",
+        "high": "7.61",
+        "low": "7.59",
+        "volume": 2125,
+        "amount": "1612875.03",
+        "average_price": "7.75"
+      },
+      {
+        "time": "2026-06-08 14:01",
+        "open": "7.59",
+        "close": "7.60",
+        "high": "7.60",
+        "low": "7.59",
+        "volume": 1508,
+        "amount": "1146079.99",
+        "average_price": "7.75"
+      },
+      {
+        "time": "2026-06-08 14:02",
+        "open": "7.60",
+        "close": "7.59",
+        "high": "7.60",
+        "low": "7.59",
+        "volume": 1785,
+        "amount": "1354815.03",
+        "average_price": "7.75"
+      },
+      {
+        "time": "2026-06-08 14:03",
+        "open": "7.60",
+        "close": "7.59",
+        "high": "7.60",
+        "low": "7.58",
+        "volume": 1690,
+        "amount": "1282710.03",
+        "average_price": "7.75"
+      },
+      {
+        "time": "2026-06-08 14:04",
+        "open": "7.59",
+        "close": "7.58",
+        "high": "7.59",
+        "low": "7.58",
+        "volume": 1976,
+        "amount": "1497807.98",
+        "average_price": "7.75"
+      },
+      {
+        "time": "2026-06-08 14:05",
+        "open": "7.59",
+        "close": "7.59",
+        "high": "7.59",
+        "low": "7.58",
+        "volume": 1190,
+        "amount": "903210.02",
+        "average_price": "7.75"
+      },
+      {
+        "time": "2026-06-08 14:06",
+        "open": "7.59",
+        "close": "7.59",
+        "high": "7.59",
+        "low": "7.58",
+        "volume": 2767,
+        "amount": "2100153.04",
+        "average_price": "7.75"
+      },
+      {
+        "time": "2026-06-08 14:07",
+        "open": "7.58",
+        "close": "7.59",
+        "high": "7.59",
+        "low": "7.58",
+        "volume": 1941,
+        "amount": "1473219.03",
+        "average_price": "7.75"
+      },
+      {
+        "time": "2026-06-08 14:08",
+        "open": "7.58",
+        "close": "7.57",
+        "high": "7.59",
+        "low": "7.57",
+        "volume": 3048,
+        "amount": "2307336.05",
+        "average_price": "7.75"
+      },
+      {
+        "time": "2026-06-08 14:09",
+        "open": "7.58",
+        "close": "7.57",
+        "high": "7.58",
+        "low": "7.57",
+        "volume": 2409,
+        "amount": "1823613.04",
+        "average_price": "7.75"
+      },
+      {
+        "time": "2026-06-08 14:10",
+        "open": "7.58",
+        "close": "7.57",
+        "high": "7.58",
+        "low": "7.57",
+        "volume": 1328,
+        "amount": "1005296.02",
+        "average_price": "7.75"
+      },
+      {
+        "time": "2026-06-08 14:11",
+        "open": "7.58",
+        "close": "7.57",
+        "high": "7.58",
+        "low": "7.57",
+        "volume": 2403,
+        "amount": "1819071.04",
+        "average_price": "7.75"
+      },
+      {
+        "time": "2026-06-08 14:12",
+        "open": "7.57",
+        "close": "7.55",
+        "high": "7.57",
+        "low": "7.55",
+        "volume": 3144,
+        "amount": "2373720.06",
+        "average_price": "7.75"
+      },
+      {
+        "time": "2026-06-08 14:13",
+        "open": "7.55",
+        "close": "7.55",
+        "high": "7.56",
+        "low": "7.55",
+        "volume": 4104,
+        "amount": "3098520.08",
+        "average_price": "7.75"
+      },
+      {
+        "time": "2026-06-08 14:14",
+        "open": "7.55",
+        "close": "7.53",
+        "high": "7.55",
+        "low": "7.53",
+        "volume": 3078,
+        "amount": "2317734.06",
+        "average_price": "7.75"
+      },
+      {
+        "time": "2026-06-08 14:15",
+        "open": "7.54",
+        "close": "7.57",
+        "high": "7.57",
+        "low": "7.53",
+        "volume": 3826,
+        "amount": "2896282.07",
+        "average_price": "7.75"
+      },
+      {
+        "time": "2026-06-08 14:16",
+        "open": "7.56",
+        "close": "7.57",
+        "high": "7.58",
+        "low": "7.56",
+        "volume": 2525,
+        "amount": "1911425.04",
+        "average_price": "7.75"
+      },
+      {
+        "time": "2026-06-08 14:17",
+        "open": "7.57",
+        "close": "7.58",
+        "high": "7.58",
+        "low": "7.57",
+        "volume": 1881,
+        "amount": "1425797.99",
+        "average_price": "7.75"
+      },
+      {
+        "time": "2026-06-08 14:18",
+        "open": "7.57",
+        "close": "7.59",
+        "high": "7.59",
+        "low": "7.57",
+        "volume": 2000,
+        "amount": "1518000.03",
+        "average_price": "7.75"
+      },
+      {
+        "time": "2026-06-08 14:19",
+        "open": "7.58",
+        "close": "7.58",
+        "high": "7.59",
+        "low": "7.58",
+        "volume": 527,
+        "amount": "399466.00",
+        "average_price": "7.75"
+      },
+      {
+        "time": "2026-06-08 14:20",
+        "open": "7.58",
+        "close": "7.58",
+        "high": "7.59",
+        "low": "7.57",
+        "volume": 1398,
+        "amount": "1059683.99",
+        "average_price": "7.75"
+      },
+      {
+        "time": "2026-06-08 14:21",
+        "open": "7.57",
+        "close": "7.58",
+        "high": "7.58",
+        "low": "7.57",
+        "volume": 1586,
+        "amount": "1202187.99",
+        "average_price": "7.75"
+      },
+      {
+        "time": "2026-06-08 14:22",
+        "open": "7.58",
+        "close": "7.57",
+        "high": "7.58",
+        "low": "7.57",
+        "volume": 2772,
+        "amount": "2098404.05",
+        "average_price": "7.75"
+      },
+      {
+        "time": "2026-06-08 14:23",
+        "open": "7.58",
+        "close": "7.57",
+        "high": "7.58",
+        "low": "7.57",
+        "volume": 3161,
+        "amount": "2392877.05",
+        "average_price": "7.75"
+      },
+      {
+        "time": "2026-06-08 14:24",
+        "open": "7.58",
+        "close": "7.57",
+        "high": "7.58",
+        "low": "7.56",
+        "volume": 3746,
+        "amount": "2835722.06",
+        "average_price": "7.75"
+      },
+      {
+        "time": "2026-06-08 14:25",
+        "open": "7.57",
+        "close": "7.57",
+        "high": "7.57",
+        "low": "7.56",
+        "volume": 3458,
+        "amount": "2617706.06",
+        "average_price": "7.74"
+      },
+      {
+        "time": "2026-06-08 14:26",
+        "open": "7.57",
+        "close": "7.55",
+        "high": "7.57",
+        "low": "7.55",
+        "volume": 4530,
+        "amount": "3420150.09",
+        "average_price": "7.74"
+      },
+      {
+        "time": "2026-06-08 14:27",
+        "open": "7.56",
+        "close": "7.55",
+        "high": "7.56",
+        "low": "7.55",
+        "volume": 3575,
+        "amount": "2699125.07",
+        "average_price": "7.74"
+      },
+      {
+        "time": "2026-06-08 14:28",
+        "open": "7.55",
+        "close": "7.54",
+        "high": "7.56",
+        "low": "7.53",
+        "volume": 4996,
+        "amount": "3766983.98",
+        "average_price": "7.74"
+      },
+      {
+        "time": "2026-06-08 14:29",
+        "open": "7.53",
+        "close": "7.52",
+        "high": "7.53",
+        "low": "7.52",
+        "volume": 4500,
+        "amount": "3383999.99",
+        "average_price": "7.74"
+      },
+      {
+        "time": "2026-06-08 14:30",
+        "open": "7.52",
+        "close": "7.53",
+        "high": "7.53",
+        "low": "7.52",
+        "volume": 4110,
+        "amount": "3094830.09",
+        "average_price": "7.74"
+      },
+      {
+        "time": "2026-06-08 14:31",
+        "open": "7.53",
+        "close": "7.53",
+        "high": "7.54",
+        "low": "7.53",
+        "volume": 3320,
+        "amount": "2499960.07",
+        "average_price": "7.74"
+      },
+      {
+        "time": "2026-06-08 14:32",
+        "open": "7.53",
+        "close": "7.53",
+        "high": "7.53",
+        "low": "7.52",
+        "volume": 2990,
+        "amount": "2251470.06",
+        "average_price": "7.74"
+      },
+      {
+        "time": "2026-06-08 14:33",
+        "open": "7.52",
+        "close": "7.52",
+        "high": "7.53",
+        "low": "7.52",
+        "volume": 5454,
+        "amount": "4101407.99",
+        "average_price": "7.74"
+      },
+      {
+        "time": "2026-06-08 14:34",
+        "open": "7.52",
+        "close": "7.50",
+        "high": "7.52",
+        "low": "7.50",
+        "volume": 12692,
+        "amount": "9519000.00",
+        "average_price": "7.74"
+      },
+      {
+        "time": "2026-06-08 14:35",
+        "open": "7.50",
+        "close": "7.51",
+        "high": "7.51",
+        "low": "7.50",
+        "volume": 23855,
+        "amount": "17915105.55",
+        "average_price": "7.73"
+      },
+      {
+        "time": "2026-06-08 14:36",
+        "open": "7.51",
+        "close": "7.48",
+        "high": "7.51",
+        "low": "7.48",
+        "volume": 12683,
+        "amount": "9486884.02",
+        "average_price": "7.73"
+      },
+      {
+        "time": "2026-06-08 14:37",
+        "open": "7.48",
+        "close": "7.46",
+        "high": "7.48",
+        "low": "7.45",
+        "volume": 9102,
+        "amount": "6790092.03",
+        "average_price": "7.73"
+      },
+      {
+        "time": "2026-06-08 14:38",
+        "open": "7.45",
+        "close": "7.43",
+        "high": "7.45",
+        "low": "7.42",
+        "volume": 17141,
+        "amount": "12735762.71",
+        "average_price": "7.72"
+      },
+      {
+        "time": "2026-06-08 14:39",
+        "open": "7.43",
+        "close": "7.41",
+        "high": "7.43",
+        "low": "7.41",
+        "volume": 10111,
+        "amount": "7492250.85",
+        "average_price": "7.72"
+      },
+      {
+        "time": "2026-06-08 14:40",
+        "open": "7.41",
+        "close": "7.42",
+        "high": "7.42",
+        "low": "7.41",
+        "volume": 11353,
+        "amount": "8423926.09",
+        "average_price": "7.72"
+      },
+      {
+        "time": "2026-06-08 14:41",
+        "open": "7.42",
+        "close": "7.44",
+        "high": "7.44",
+        "low": "7.42",
+        "volume": 7455,
+        "amount": "5546520.04",
+        "average_price": "7.72"
+      },
+      {
+        "time": "2026-06-08 14:42",
+        "open": "7.44",
+        "close": "7.44",
+        "high": "7.45",
+        "low": "7.43",
+        "volume": 4226,
+        "amount": "3144144.02",
+        "average_price": "7.71"
+      },
+      {
+        "time": "2026-06-08 14:43",
+        "open": "7.44",
+        "close": "7.46",
+        "high": "7.47",
+        "low": "7.44",
+        "volume": 6011,
+        "amount": "4484206.02",
+        "average_price": "7.71"
+      },
+      {
+        "time": "2026-06-08 14:44",
+        "open": "7.46",
+        "close": "7.44",
+        "high": "7.46",
+        "low": "7.44",
+        "volume": 9961,
+        "amount": "7410984.06",
+        "average_price": "7.71"
+      },
+      {
+        "time": "2026-06-08 14:45",
+        "open": "7.44",
+        "close": "7.46",
+        "high": "7.46",
+        "low": "7.44",
+        "volume": 7333,
+        "amount": "5470418.03",
+        "average_price": "7.71"
+      },
+      {
+        "time": "2026-06-08 14:46",
+        "open": "7.46",
+        "close": "7.45",
+        "high": "7.46",
+        "low": "7.44",
+        "volume": 5777,
+        "amount": "4303864.89",
+        "average_price": "7.71"
+      },
+      {
+        "time": "2026-06-08 14:47",
+        "open": "7.45",
+        "close": "7.44",
+        "high": "7.45",
+        "low": "7.43",
+        "volume": 11318,
+        "amount": "8420592.06",
+        "average_price": "7.71"
+      },
+      {
+        "time": "2026-06-08 14:48",
+        "open": "7.43",
+        "close": "7.42",
+        "high": "7.43",
+        "low": "7.41",
+        "volume": 9339,
+        "amount": "6929538.07",
+        "average_price": "7.70"
+      },
+      {
+        "time": "2026-06-08 14:49",
+        "open": "7.42",
+        "close": "7.41",
+        "high": "7.42",
+        "low": "7.40",
+        "volume": 7663,
+        "amount": "5678282.88",
+        "average_price": "7.70"
+      },
+      {
+        "time": "2026-06-08 14:50",
+        "open": "7.41",
+        "close": "7.40",
+        "high": "7.41",
+        "low": "7.40",
+        "volume": 14868,
+        "amount": "11002320.14",
+        "average_price": "7.70"
+      },
+      {
+        "time": "2026-06-08 14:51",
+        "open": "7.41",
+        "close": "7.40",
+        "high": "7.41",
+        "low": "7.40",
+        "volume": 14673,
+        "amount": "10858020.14",
+        "average_price": "7.70"
+      },
+      {
+        "time": "2026-06-08 14:52",
+        "open": "7.41",
+        "close": "7.40",
+        "high": "7.41",
+        "low": "7.40",
+        "volume": 14611,
+        "amount": "10812140.14",
+        "average_price": "7.69"
+      },
+      {
+        "time": "2026-06-08 14:53",
+        "open": "7.40",
+        "close": "7.38",
+        "high": "7.40",
+        "low": "7.38",
+        "volume": 13291,
+        "amount": "9808758.15",
+        "average_price": "7.69"
+      },
+      {
+        "time": "2026-06-08 14:54",
+        "open": "7.38",
+        "close": "7.38",
+        "high": "7.38",
+        "low": "7.37",
+        "volume": 12116,
+        "amount": "8941608.14",
+        "average_price": "7.69"
+      },
+      {
+        "time": "2026-06-08 14:55",
+        "open": "7.38",
+        "close": "7.34",
+        "high": "7.38",
+        "low": "7.34",
+        "volume": 21297,
+        "amount": "15631998.32",
+        "average_price": "7.68"
+      },
+      {
+        "time": "2026-06-08 14:56",
+        "open": "7.35",
+        "close": "7.34",
+        "high": "7.35",
+        "low": "7.33",
+        "volume": 17337,
+        "amount": "12725358.26",
+        "average_price": "7.68"
+      },
+      {
+        "time": "2026-06-08 14:57",
+        "open": "7.34",
+        "close": "7.34",
+        "high": "7.34",
+        "low": "7.34",
+        "volume": 106,
+        "amount": "77804.00",
+        "average_price": "7.68"
+      },
+      {
+        "time": "2026-06-08 15:00",
+        "open": "7.33",
+        "close": "7.33",
+        "high": "7.34",
+        "low": "7.33",
+        "volume": 0,
+        "amount": "0.00",
+        "average_price": "7.68"
+      }
+    ],
+    "zones": [
+      {
+        "type": "buy",
+        "label": "B 区",
+        "low": "7.62",
+        "high": "7.68"
+      },
+      {
+        "type": "buy",
+        "label": "B2 区",
+        "low": "7.29",
+        "high": "7.41"
+      }
+    ],
+    "signals": [],
+    "manual_trades": [],
+    "volume_monitor": {
+      "window": 20,
+      "latest_volume": 0,
+      "average_volume": "10799.35",
+      "latest_ratio": "0.00",
+      "max_volume": 44867,
+      "threshold_ratio": "2.00",
+      "alerts": [
+        {
+          "time": "2026-06-08 13:05",
+          "volume": 7473,
+          "ratio": "2.97",
+          "price": "7.71"
+        },
+        {
+          "time": "2026-06-08 13:07",
+          "volume": 17574,
+          "ratio": "6.32",
+          "price": "7.70"
+        },
+        {
+          "time": "2026-06-08 13:10",
+          "volume": 7274,
+          "ratio": "2.02",
+          "price": "7.66"
+        },
+        {
+          "time": "2026-06-08 13:37",
+          "volume": 12996,
+          "ratio": "2.26",
+          "price": "7.51"
+        },
+        {
+          "time": "2026-06-08 14:34",
+          "volume": 12692,
+          "ratio": "4.00",
+          "price": "7.50"
+        },
+        {
+          "time": "2026-06-08 14:35",
+          "volume": 23855,
+          "ratio": "6.53",
+          "price": "7.51"
+        },
+        {
+          "time": "2026-06-08 14:36",
+          "volume": 12683,
+          "ratio": "2.73",
+          "price": "7.48"
+        },
+        {
+          "time": "2026-06-08 14:38",
+          "volume": 17141,
+          "ratio": "3.10",
+          "price": "7.43"
+        }
+      ]
+    },
+    "data_source": "history"
+  }
+}
