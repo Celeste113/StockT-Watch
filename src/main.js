@@ -36,7 +36,6 @@ const els = {
   takeProfitLine: document.getElementById("takeProfitLine"),
   intradayChart: document.getElementById("intradayChart"),
   chartViewButtons: Array.from(document.querySelectorAll("[data-chart-view]")),
-  tradeDaySelect: document.getElementById("tradeDaySelect"),
   chartLegend: document.getElementById("chartLegend"),
   chartHint: document.getElementById("chartHint"),
   manualTradeForm: document.getElementById("manualTradeForm"),
@@ -58,7 +57,6 @@ const els = {
   errorBox: document.getElementById("errorBox")
 };
 let latestPayload = null;
-let selectedTradeDay = "";
 let chartHoverIndex = null;
 let chartHoverSignal = null;
 let latestChartLayout = null;
@@ -1276,7 +1274,7 @@ function renderManualTrades(payload) {
   const summary = payload.manual_trade_summary || {};
   const trades = Array.isArray(payload.manual_trades) ? payload.manual_trades : [];
   const chart = payload.intraday_chart || {};
-  const tradeDay = chart.trade_day || selectedTradeDay || "--";
+  const tradeDay = chart.trade_day || "--";
 
   els.manualTradeStatus.textContent = `${tradeDay} 已录入 ${trades.length} 笔实际成交`;
   syncManualTradeDefaults(payload);
@@ -1399,28 +1397,6 @@ function renderManualTrades(payload) {
     row.append(side, info, priceInput, sharesInput, actions);
     els.manualTradeList.appendChild(row);
   });
-}
-
-function renderTradeDayOptions(days, currentDay) {
-  const items = Array.isArray(days) ? days : [];
-  const nextValue = currentDay || selectedTradeDay || "";
-  els.tradeDaySelect.textContent = "";
-  items.forEach((item) => {
-    const option = document.createElement("option");
-    option.value = item.date;
-    option.textContent = `${item.label || item.date}${item.has_points ? "" : " 无分钟线"}`;
-    option.disabled = !item.has_points;
-    option.selected = item.date === nextValue;
-    els.tradeDaySelect.appendChild(option);
-  });
-  if (nextValue && !items.some((item) => item.date === nextValue)) {
-    const option = document.createElement("option");
-    option.value = nextValue;
-    option.textContent = nextValue;
-    option.selected = true;
-    els.tradeDaySelect.appendChild(option);
-  }
-  selectedTradeDay = nextValue || selectedTradeDay;
 }
 
 function strategyRange(zone) {
@@ -1694,7 +1670,6 @@ function render(payload) {
   els.defenseLine.textContent = text(analysis.defense_line);
   els.takeProfitLine.textContent = text(analysis.take_profit_line);
 
-  renderTradeDayOptions(payload.available_intraday_days, payload.intraday_chart && payload.intraday_chart.trade_day);
   renderExecutionSummary(payload.execution_summary || (payload.today_strategy && payload.today_strategy.execution_summary));
   renderManualTrades(payload);
   renderPosition(payload.position);
@@ -1739,7 +1714,7 @@ async function loadSnapshot(force, tradeDay) {
 function activeTradeDay() {
   return latestPayload && latestPayload.intraday_chart && latestPayload.intraday_chart.trade_day
     ? latestPayload.intraday_chart.trade_day
-    : selectedTradeDay;
+    : "";
 }
 
 async function postManualTrade(body) {
@@ -1795,7 +1770,7 @@ async function updateManualTrade(id, priceValue, sharesValue) {
   }
 }
 
-els.refreshBtn.addEventListener("click", () => loadSnapshot(true, selectedTradeDay));
+els.refreshBtn.addEventListener("click", () => loadSnapshot(true));
 els.chartViewButtons.forEach((button) => {
   button.addEventListener("click", () => setChartView(button.dataset.chartView));
 });
@@ -1831,20 +1806,6 @@ els.manualTradeForm.addEventListener("submit", async (event) => {
     els.errorBox.textContent = error.message || String(error);
     els.manualTradeStatus.textContent = "保存失败";
   }
-});
-els.tradeDaySelect.addEventListener("change", () => {
-  selectedTradeDay = els.tradeDaySelect.value;
-  chartHoverIndex = null;
-  chartHoverSignal = null;
-  if (refreshIntervalId) {
-    window.clearInterval(refreshIntervalId);
-    refreshIntervalId = null;
-  }
-  if (refreshTimeoutId) {
-    window.clearTimeout(refreshTimeoutId);
-    refreshTimeoutId = null;
-  }
-  loadSnapshot(true, selectedTradeDay).then(scheduleAutoRefresh);
 });
 els.intradayChart.addEventListener("mousemove", (event) => {
   if (!latestPayload || !latestChartLayout) {
@@ -1965,7 +1926,7 @@ function formatWait(seconds) {
 
 function updateRefreshStatus() {
   if (latestPayload && latestPayload.intraday_chart && latestPayload.intraday_chart.is_history) {
-    els.status.textContent = `正在查看 ${selectedTradeDay} 分时回放，不自动刷新`;
+    els.status.textContent = `正在查看 ${latestPayload.intraday_chart.trade_day || ""} 分时回放，不自动刷新`;
     return;
   }
   const state = autoRefreshState();
@@ -1982,7 +1943,7 @@ function startAutoRefreshLoop() {
   }
   refreshIntervalId = window.setInterval(() => {
     if (autoRefreshState().active) {
-      loadSnapshot(false, selectedTradeDay);
+      loadSnapshot(false);
     } else {
       window.clearInterval(refreshIntervalId);
       refreshIntervalId = null;
@@ -1997,7 +1958,7 @@ function scheduleAutoRefresh() {
     refreshTimeoutId = null;
   }
   if (latestPayload && latestPayload.intraday_chart && latestPayload.intraday_chart.is_history) {
-    els.status.textContent = `正在查看 ${selectedTradeDay} 分时回放，不自动刷新`;
+    els.status.textContent = `正在查看 ${latestPayload.intraday_chart.trade_day || ""} 分时回放，不自动刷新`;
     return;
   }
   const state = autoRefreshState();
@@ -2009,7 +1970,7 @@ function scheduleAutoRefresh() {
   els.status.textContent = `已显示最新数据，自动刷新将在约 ${formatWait(state.secondsUntilStart)} 后开始`;
   refreshTimeoutId = window.setTimeout(() => {
     refreshTimeoutId = null;
-    loadSnapshot(true, selectedTradeDay);
+    loadSnapshot(true);
     startAutoRefreshLoop();
   }, waitMs);
 }

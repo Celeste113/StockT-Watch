@@ -2,8 +2,8 @@
   "symbol": "sh600821",
   "name": "金开新能",
   "position": {
-    "cost_price": 8.395,
-    "shares": 24100,
+    "cost_price": 8.337,
+    "shares": 25100,
     "t_trade": {
       "mode": "hybrid",
       "available_cash": 7000,
