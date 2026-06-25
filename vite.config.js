@@ -1,10 +1,10 @@
 import { defineConfig } from "vite";
 
-const backendTarget = process.env.VITE_API_PROXY_TARGET || "http://127.0.0.1:1009";
+const backendTarget = process.env.VITE_API_PROXY_TARGET || "http://127.0.0.1:11009";
 
 export default defineConfig({
   server: {
-    host: "0.0.0.0",
+    host: "127.0.0.1",
     port: 11008,
     strictPort: true,
     proxy: {
@@ -19,7 +19,7 @@ export default defineConfig({
     }
   },
   preview: {
-    host: "0.0.0.0",
+    host: "127.0.0.1",
     port: 11008,
     strictPort: true
   },

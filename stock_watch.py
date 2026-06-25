@@ -1965,6 +1965,31 @@ def zone_midpoint(zone: Dict[str, Decimal]) -> Decimal:
     return (zone["low"] + zone["high"]) / Decimal("2")
 
 
+def separate_buy_sell_zones(
+    sell_zone: Dict[str, str],
+    buy_zone: Dict[str, str],
+    min_gap: Decimal = Decimal("0.01"),
+) -> Tuple[Dict[str, str], Dict[str, str], bool]:
+    sell_bounds = zone_bounds(sell_zone)
+    buy_bounds = zone_bounds(buy_zone)
+    if sell_bounds is None or buy_bounds is None:
+        return sell_zone, buy_zone, False
+    if sell_bounds["low"] > buy_bounds["high"]:
+        return sell_zone, buy_zone, False
+
+    adjusted_buy_high = sell_bounds["low"] - min_gap
+    adjusted_buy_low = buy_bounds["low"]
+    if adjusted_buy_high < adjusted_buy_low:
+        adjusted_buy_low = max(Decimal("0.01"), adjusted_buy_high - min_gap)
+    return sell_zone, bounded_price_zone(adjusted_buy_low, adjusted_buy_high), True
+
+
+def intraday_execution_price(kind: str, point: IntradayPoint, zone: Dict[str, Decimal]) -> Decimal:
+    if kind == "sell":
+        return min(max(point.close, zone["low"]), point.high)
+    return max(min(point.close, zone["high"]), point.low)
+
+
 def price_in_zone(price: Decimal, zone: Dict[str, Decimal]) -> bool:
     return zone["low"] <= price <= zone["high"]
 
@@ -2185,11 +2210,12 @@ def intraday_strategy_signal(
     profile = volume_profile(points, index if index is not None else -1)
     volume_confirmed = volume_confirms_signal(kind, profile)
     status = "量价确认" if volume_confirmed else "价格触达"
+    price = intraday_execution_price(kind, point, bounds)
     return {
         "type": kind,
         "label": label,
         "time": point.time,
-        "price": decimal_json(point.close),
+        "price": decimal_json(price),
         "low": decimal_json(bounds["low"]),
         "high": decimal_json(bounds["high"]),
         "active": False,
@@ -2293,6 +2319,7 @@ def build_today_reverse_t_strategy(
     strong_sell_zone = bounded_price_zone(sell_high, sell_high * Decimal("1.012"))
     stop_line = second_buy_low * Decimal("0.992")
     zones_locked = False
+    zones_adjusted = False
     if locked_zones:
         for key, fallback in (
             ("sell_zone", sell_zone),
@@ -2317,6 +2344,7 @@ def build_today_reverse_t_strategy(
         if locked_stop is not None:
             zones_locked = True
             stop_line = locked_stop
+    sell_zone, buy_zone, zones_adjusted = separate_buy_sell_zones(sell_zone, buy_zone)
     sell_bounds = zone_bounds(sell_zone)
     buy_bounds = zone_bounds(buy_zone)
     second_buy_bounds = zone_bounds(second_buy_zone)
@@ -2404,12 +2432,18 @@ def build_today_reverse_t_strategy(
         if signal is not None
     ]
 
-    sell_price = sell_point.close if sell_point else zone_midpoint(sell_bounds) if sell_bounds else quote.price
+    sell_price = (
+        intraday_execution_price("sell", sell_point, sell_bounds)
+        if sell_point and sell_bounds
+        else zone_midpoint(sell_bounds)
+        if sell_bounds
+        else quote.price
+    )
     buyback_reference = (
-        buy_point.close
-        if buy_point
-        else second_buy_point.close
-        if second_buy_point
+        intraday_execution_price("buy", buy_point, buy_bounds)
+        if buy_point and buy_bounds
+        else intraday_execution_price("buy", second_buy_point, second_buy_bounds)
+        if second_buy_point and second_buy_bounds
         else zone_midpoint(buy_bounds)
         if buy_bounds
         else quote.price
@@ -2419,7 +2453,7 @@ def build_today_reverse_t_strategy(
         planned_buyback_shares = downtrend_limited_buyback_shares(planned_buyback_shares, lot_size, settings)
     if not cash_first and sell_point:
         planned_buyback_shares = buyback_shares_for_cash_target(
-            available_cash + sell_point.close * Decimal(t_shares),
+            available_cash + sell_price * Decimal(t_shares),
             cash_target,
             buyback_reference,
             max_dynamic_shares if hybrid_mode else t_shares,
@@ -2446,8 +2480,14 @@ def build_today_reverse_t_strategy(
         if planned_buyback_shares > 0:
             buy_allocations.append(("B2", second_buy_point, planned_buyback_shares))
 
+    def buy_allocation_price(label: str, point: IntradayPoint) -> Decimal:
+        bounds = second_buy_bounds if label == "B2" else buy_bounds
+        if bounds is None:
+            return point.close
+        return intraday_execution_price("buy", point, bounds)
+
     if buy_allocations:
-        buy_cash = sum(point.close * Decimal(shares) for _label, point, shares in buy_allocations)
+        buy_cash = sum(buy_allocation_price(label, point) * Decimal(shares) for label, point, shares in buy_allocations)
         buy_price = buy_cash / Decimal(sum(shares for _label, _point, shares in buy_allocations))
     else:
         buy_cash = None
@@ -2461,14 +2501,15 @@ def build_today_reverse_t_strategy(
     trades = []
     if cash_first:
         for label, point, shares in buy_allocations:
+            price = buy_allocation_price(label, point)
             trades.append(
                 {
                     "side": "buy",
                     "label": label,
                     "shares": shares,
-                    "price": decimal_json(point.close),
+                    "price": decimal_json(price),
                     "time": point.time,
-                    "amount": decimal_json(point.close * Decimal(shares)),
+                    "amount": decimal_json(price * Decimal(shares)),
                 }
             )
         if sell_point and buy_allocations:
@@ -2478,9 +2519,9 @@ def build_today_reverse_t_strategy(
                     "side": "sell",
                     "label": "S",
                     "shares": sell_shares,
-                    "price": decimal_json(sell_point.close),
+                    "price": decimal_json(sell_price),
                     "time": sell_point.time,
-                    "amount": decimal_json(sell_point.close * Decimal(sell_shares)),
+                    "amount": decimal_json(sell_price * Decimal(sell_shares)),
                 }
             )
     elif sell_point:
@@ -2489,20 +2530,21 @@ def build_today_reverse_t_strategy(
                 "side": "sell",
                 "label": "S",
                 "shares": t_shares,
-                "price": decimal_json(sell_point.close),
+                "price": decimal_json(sell_price),
                 "time": sell_point.time,
-                "amount": decimal_json(sell_point.close * Decimal(t_shares)),
+                "amount": decimal_json(sell_price * Decimal(t_shares)),
             }
         )
         for label, point, shares in buy_allocations:
+            price = buy_allocation_price(label, point)
             trades.append(
                 {
                     "side": "buy",
                     "label": label,
                     "shares": shares,
-                    "price": decimal_json(point.close),
+                    "price": decimal_json(price),
                     "time": point.time,
-                    "amount": decimal_json(point.close * Decimal(shares)),
+                    "amount": decimal_json(price * Decimal(shares)),
                 }
             )
     trades = sorted(trades, key=lambda trade: trade.get("time") or "")
@@ -2603,6 +2645,7 @@ def build_today_reverse_t_strategy(
             f"分时高 {decimal_json(day_high)}，低 {decimal_json(day_low)}，"
             f"均价 {decimal_json(average_price)}；"
             + ("B/S价位已锁定，不随实时分时高低点移动；" if zones_locked else "")
+            + ("B/S重叠已按最小价差分离；" if zones_adjusted else "")
             + ("日线单边下跌防守；" if one_way_downtrend else "")
             + (
                 f"按{core_shares}股底仓不动、{max_dynamic_shares}股T仓回放"
@@ -2615,6 +2658,7 @@ def build_today_reverse_t_strategy(
         "available_cash": decimal_json(available_cash),
         "zones_locked": zones_locked,
         "locked_zone_source": locked_zones.get("source") if locked_zones else None,
+        "zones_adjusted": zones_adjusted,
         "cash_target": decimal_json(cash_target),
         "cash_excess": decimal_json(cash_excess),
         "core_shares": core_shares,
@@ -2687,7 +2731,7 @@ def build_today_reverse_t_strategy(
             "buy_trades": len(buy_allocations),
             "sell_shares": sell_shares,
             "buy_shares": buy_shares,
-            "sell_price": decimal_json(sell_point.close) if sell_point else None,
+            "sell_price": decimal_json(sell_price) if sell_point else None,
             "buy_price": decimal_json(buy_price) if buy_allocations else None,
             "sell_time": sell_point.time if sell_point else None,
             "buy_time": buy_allocations[-1][1].time if buy_allocations else None,

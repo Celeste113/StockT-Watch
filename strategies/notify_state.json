@@ -13,6 +13,21 @@
     "strategy_signal:sh600821:2026-06-10:B:2026-06-10 09:45:6.85",
     "strategy_signal:sh600821:2026-06-11:B",
     "strategy_signal:sh600821:2026-06-11:B2",
-    "strategy_signal:sh600821:2026-06-11:S"
+    "strategy_signal:sh600821:2026-06-11:S",
+    "strategy_signal:sh600821:2026-06-16:B",
+    "strategy_signal:sh600821:2026-06-16:S",
+    "strategy_signal:sh600821:2026-06-17:B",
+    "strategy_signal:sh600821:2026-06-17:B2",
+    "strategy_signal:sh600821:2026-06-17:S",
+    "strategy_signal:sh600821:2026-06-18:B",
+    "strategy_signal:sh600821:2026-06-18:S",
+    "strategy_signal:sh600821:2026-06-22:B",
+    "strategy_signal:sh600821:2026-06-22:B2",
+    "strategy_signal:sh600821:2026-06-22:S",
+    "strategy_signal:sh600821:2026-06-23:B",
+    "strategy_signal:sh600821:2026-06-23:B2",
+    "strategy_signal:sh600821:2026-06-23:S",
+    "strategy_signal:sh600821:2026-06-25:B",
+    "strategy_signal:sh600821:2026-06-25:S"
   ]
 }

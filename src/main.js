@@ -4,6 +4,8 @@ const REFRESH_MS = 1000;
 const els = {
   stockTitle: document.getElementById("stockTitle"),
   stockMeta: document.getElementById("stockMeta"),
+  topbarPrice: document.getElementById("topbarPrice"),
+  topbarChange: document.getElementById("topbarChange"),
   status: document.getElementById("status"),
   refreshBtn: document.getElementById("refreshBtn"),
   summarySellTrades: document.getElementById("summarySellTrades"),
@@ -1647,6 +1649,11 @@ function render(payload) {
   document.title = `${quote.symbol || "600821"} 收盘监控`;
   els.stockTitle.textContent = `${quote.name || "金开新能"} ${quote.symbol || "sh600821"}`;
   els.stockMeta.textContent = `行情时间 ${text(quote.quote_time)} · 更新 ${text(payload.generated_at)}`;
+
+  els.topbarPrice.textContent = text(quote.price);
+  setTone(els.topbarPrice, tone);
+  els.topbarChange.textContent = signedText(quote.change_percent, "%");
+  setTone(els.topbarChange, tone);
 
   els.price.textContent = text(quote.price);
   setTone(els.price, tone);

@@ -6,7 +6,7 @@
     "shares": 25100,
     "t_trade": {
       "mode": "hybrid",
-      "available_cash": 7000,
+      "available_cash": 0,
       "target_closing_cash": 0,
       "core_shares": 13000,
       "weak_ratio": 0.15,

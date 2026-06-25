@@ -38,16 +38,16 @@ http://127.0.0.1:11008/
 如果需要 Vite 热更新调试，前后端不能同时占用同一个端口。可以临时把后端开到其他端口，再用 `VITE_API_PROXY_TARGET` 指向它：
 
 ```bash
-python3 stock_watch.py --web-only --host 127.0.0.1 --port 1009
+python3 stock_watch.py --web-only --host 127.0.0.1 --port 11009
 ```
 
 另一个终端启动 Vite，默认监听 `0.0.0.0:11008`：
 
 ```bash
-VITE_API_PROXY_TARGET=http://127.0.0.1:1009 npm run dev
+VITE_API_PROXY_TARGET=http://127.0.0.1:11009 npm run dev
 ```
 
-Vite 默认把 `/api` 和 `/healthz` 代理到 `http://127.0.0.1:1009`，页面策略仍由 `stock_watch.py` 生成。需要换后端地址时设置 `VITE_API_PROXY_TARGET`。
+Vite 默认把 `/api` 和 `/healthz` 代理到 `http://127.0.0.1:11009`，页面策略仍由 `stock_watch.py` 生成。需要换后端地址时设置 `VITE_API_PROXY_TARGET`。
 
 局域网其他设备访问时，把 `127.0.0.1` 换成这台机器的内网 IP。
 

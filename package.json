@@ -4,11 +4,11 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
-    "backend": "python3 stock_watch.py --web-only --host 0.0.0.0 --port 11008",
-    "dev": "vite --host 0.0.0.0 --port 11008",
+    "backend": "python3 stock_watch.py --web-only --host 127.0.0.1 --port 11009",
+    "dev": "vite --host 127.0.0.1 --port 11008",
     "build": "vite build",
-    "preview": "vite preview --host 0.0.0.0 --port 11008",
-    "serve:dist": "python3 stock_watch.py --web-only --host 0.0.0.0 --port 11008"
+    "preview": "vite preview --host 127.0.0.1 --port 11008",
+    "serve:dist": "python3 stock_watch.py --web-only --host 127.0.0.1 --port 11008"
   },
   "devDependencies": {
     "vite": "^8.0.16"
